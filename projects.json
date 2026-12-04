@@ -6,12 +6,17 @@
     "link": "https://github.com/NizaTF/nizatf.github.io",
     "blog": "## 🎯 El Objetivo\nEl objetivo de este proyecto no era solo crear un portfolio para mostrar mi trabajo, sino construir una plataforma **100% estática pero dinámica**. Quería un sistema donde pudiera gestionar mis proyectos (añadir fotos, cambiar estados, escribir artículos) sin tener que tocar una sola línea de código HTML, todo desde un panel de administración propio.\n\n## 🛠️ El Stack Técnico\nPara demostrar solidez en los fundamentos, decidí huir de frameworks pesados y usar:\n* **HTML5, CSS3 y Vanilla JavaScript**: Sin React, sin Bootstrap. Todo hecho a mano.\n* **GitHub Pages**: Para el alojamiento gratuito y el despliegue continuo.\n* **GitHub API (REST)**: Utilizada como una base de datos para leer y escribir el archivo `projects.json` directamente desde mi panel.\n* **Make (Integromat) + Telegram Bot**: Para crear un sistema de alertas de seguridad en tiempo real.\n\n## 🧠 Retos y Soluciones\nUno de los mayores retos fue crear el **panel de administración (CMS)**. Al no tener un servidor backend (Node.js o PHP), necesitaba una forma segura de guardar los cambios.\nLa solución fue implementar la API de GitHub mediante un Token de Acceso Personal (Fine-grained). Cuando guardo un proyecto, la web sube las imágenes en formato Base64 y actualiza el JSON. \n\nAdemás, integré un **sistema de notificaciones**: cada vez que alguien (incluido yo) crea, edita o borra un proyecto, la web obtiene la IP pública y la ciudad, y me envía un mensaje a Telegram con los detalles. Si recibo una alerta desde una ubicación sospechosa, sé que mi token está comprometido.\n\n## 🚀 Características Destacadas\n* **Modo Claro / Oscuro**: Implementado con variables CSS y guardado en `localStorage` para evitar parpadeos.\n* **Carrusel de Imágenes**: Cada proyecto puede tener múltiples fotos. El carrusel tiene autoplay, botones de navegación y se pausa si el usuario pasa el ratón por encima.\n* **Filtros Dinámicos**: Los visitantes pueden filtrar los proyectos por texto o por las habilidades técnicas asociadas a cada uno.\n* **Easter Egg**: Hay una página secreta oculta en el código fuente para los más curiosos.\n\n## 📚 Lo que he aprendido\nConstruir este portfolio me ha permitido entender cómo funcionan las peticiones asíncronas (`fetch`), la codificación Base64, la manipulación del DOM sin librerías y la importancia de la seguridad a la hora de exponer tokens en el frontend. Ha sido el proyecto perfecto para unir mis conocimientos de sistemas y mi pasión por el desarrollo web.",
     "images": [
-      "assets/img/projects/1792755129142_Capturadepantalla2026-10-23021017.png",
-      "assets/img/projects/1792755131124_Capturadepantalla2026-10-23021112.png",
-      "assets/img/projects/1792755132642_Capturadepantalla2026-10-23021044.png",
-      "assets/img/projects/1792755134383_Capturadepantalla2026-10-23021138.png"
+      "assets/img/projects/1795012791064_Capturadesde2026-11-1815-39-30.png",
+      "assets/img/projects/1795012793362_Capturadesde2026-11-1815-39-24.png",
+      "assets/img/projects/1795012795643_Capturadesde2026-11-1815-39-20.png",
+      "assets/img/projects/1795012797951_Capturadesde2026-11-1815-39-16.png",
+      "assets/img/projects/1795012799980_Capturadesde2026-11-1815-39-08.png",
+      "assets/img/projects/1795012802226_Capturadesde2026-11-1815-38-59.png",
+      "assets/img/projects/1795012804854_Capturadesde2026-11-1815-38-50.png",
+      "assets/img/projects/1795012806876_Capturadesde2026-11-1815-38-40.png",
+      "assets/img/projects/1795012808861_Capturadesde2026-11-1815-38-31.png"
     ],
-    "imageFit": "contain",
+    "imageFit": "cover",
     "status": "active",
     "level": 5,
     "skills": [
@@ -30,13 +35,22 @@
     "link": "",
     "blog": "## 🎓 El Reto Final\nEl Proyecto Intermodular representa la culminación de dos años de esfuerzo en el Grado Medio de Sistemas Microinformáticos y Redes. Es el momento de demostrar que no solo sabemos estudiar, sino que somos capaces de integrar todos los módulos (redes, hardware, sistemas operativos, seguridad y desarrollo) en un proyecto real.\n\n> *\"Aún no tenemos del todo claro de qué va a tratar nuestro proyecto de final de curso, pero por ahora nos hemos organizado muy bien. ¡Tengo ganas de empezar ya!\"*\n\n## 🧠 Fase Actual: Ideación y Organización\nEn estos momentos, el proyecto se encuentra en la fase de **planificación y definición**. Como equipo, estamos explorando diferentes ideas que nos permitan aplicar todo lo aprendido durante el ciclo. \n\nLa organización está siendo impecable. Hemos establecido una metodología de trabajo clara, definiendo los roles de cada miembro y estableciendo un cronograma para cumplir con los plazos de entrega.\n\n## 🛠️ ¿Qué áreas va a cubrir?\nAl ser un proyecto intermodular, el resultado final tocará casi todas las ramas de la informática:\n* **Infraestructura**: Montaje de servidores y despliegue de cableado estructurado.\n* **Redes y Sistemas**: Configuración de servicios de red, direccionamiento IP y administración de sistemas operativos en red.\n* **Seguridad**: Implementación de políticas de acceso, copias de seguridad y protección de datos.\n* **Documentación**: Redacción técnica del proyecto, memorias y presentación final.\n\n## 🚀 Próximos pasos\nEstamos en la recta final del grado y la motivación está por las nubes. En las próximas semanas definiremos la idea central, asignaremos las tareas técnicas y empezaremos a montar los entornos de pruebas. Este espacio se irá actualizando con los avances, los retos a los que nos enfrentemos y, finalmente, con el resultado final del proyecto.",
     "images": [
-      "assets/img/projects/1794234943670_Capturadesde2026-11-0915-33-26.png",
-      "assets/img/projects/1794234946878_Capturadesde2026-11-0915-33-47.png",
-      "assets/img/projects/1794234949098_Capturadesde2026-11-0915-34-15.png",
-      "assets/img/projects/1794234951145_Capturadesde2026-11-0915-34-09.png",
-      "assets/img/projects/1794234953560_Capturadesde2026-11-0915-34-02.png"
+      "assets/img/projects/1795013014401_Capturadesde2026-11-1815-42-10.png",
+      "assets/img/projects/1795013016856_Capturadesde2026-11-1815-42-08.png",
+      "assets/img/projects/1795013018454_Capturadesde2026-11-1815-42-02.png",
+      "assets/img/projects/1795013020360_Capturadesde2026-11-1815-42-00.png",
+      "assets/img/projects/1795013022408_Capturadesde2026-11-1815-41-56.png",
+      "assets/img/projects/1795013024468_Capturadesde2026-11-1815-41-54.png",
+      "assets/img/projects/1795013026484_Capturadesde2026-11-1815-41-52.png",
+      "assets/img/projects/1795013028616_Capturadesde2026-11-1815-41-47.png",
+      "assets/img/projects/1795013030719_Capturadesde2026-11-1815-41-43.png",
+      "assets/img/projects/1795013032953_Capturadesde2026-11-1815-41-40.png",
+      "assets/img/projects/1795013035356_Capturadesde2026-11-1815-41-36.png",
+      "assets/img/projects/1795013037272_Capturadesde2026-11-1815-41-32.png",
+      "assets/img/projects/1795013039580_Capturadesde2026-11-1815-41-27.png",
+      "assets/img/projects/1795013041202_Capturadesde2026-11-1815-41-23.png"
     ],
-    "imageFit": "contain",
+    "imageFit": "cover",
     "status": "planned",
     "level": 1,
     "skills": [
@@ -46,6 +60,68 @@
       "Sistemas Operativos",
       "Seguridad",
       "Documentación"
+    ]
+  },
+  {
+    "id": "1795001003661",
+    "title": "Roll For Ambiece (RFA)",
+    "desc": "Reproductor de música y soundboard táctil para partidas de D&D. Incluye fundido cruzado, buscador y gestión de carpetas por escenarios.\n\n",
+    "link": "https://nizatf.github.io/Roll-For-Ambience/",
+    "blog": "## 🎲 El Problema\nComo jugador de D&D, siempre he tenido el problema de que las herramientas para poner música de ambiente o efectos de sonido son demasiado complejas, pesadas o requieren suscripciones de pago. Además, manejar 10 pestañas de YouTube o Spotify durante una partida es caótico y arruina la inmersión.\n\n## 💡 La Solución\n**Roll For Ambience (RFA)** es una aplicación web que centraliza todo el audio de tu campaña en una sola interfaz. Está diseñada específicamente para ser usada en móviles o tablets durante la partida, con botones grandes y un sistema de carpetas intuitivo.\n\n## ⚙️ Características Principales\n* **Fundido Cruzado (Crossfade)**: Cambia entre música de combate y música de taberna de forma suave, sin cortes bruscos de audio.\n* **Carpetas de Campaña**: Organización por escenarios (Taberna, Mazmorra, Combate, Viaje, etc.).\n* **Buscador Integrado**: Encuentra cualquier pista en milisegundos.\n* **Soundboard Táctil**: Botones optimizados para pantallas táctiles para lanzar efectos de sonido (espadas, truenos, pasos) de forma instantánea.\n* **100% Gratuito**: Código abierto, sin anuncios y sin bases de datos externas. Todo el audio se carga de forma local.\n\n## 🛠️ Stack Técnico\nPara este proyecto decidí salir de mi zona de confort (HTML puro) y utilizar herramientas modernas del ecosistema frontend:\n* **React + TypeScript**: Para manejar el estado complejo de los reproductores de audio y asegurar que el código sea robusto y escalable.\n* **Vite**: Como empaquetador, por su velocidad de desarrollo y su facilidad para generar la build final.\n* **GitHub Actions**: Configuré un flujo de trabajo (CI/CD) para que cada vez que hago un `push`, GitHub compile el proyecto automáticamente y lo despliegue en GitHub Pages.\n\n## 🧠 Lo que he aprendido\nEste proyecto me ha supuesto un gran salto a nivel técnico:\n1. **Manejo de la API de Audio HTML5**: Entender cómo funcionan los buffers, el volumen y cómo hacer el fundido cruzado entre dos pistas simultáneas fue todo un reto.\n2. **React y TypeScript**: Aprender a tipar los datos (por ejemplo, el objeto de una canción o de una carpeta) me ha ayudado a evitar errores y a estructurar mejor mis proyectos futuros.\n3. **Despliegue automatizado**: Ya no tengo que subir archivos a mano; el flujo de trabajo con GitHub Actions me ahorra muchísimo tiempo.\n\n## 🔗 Pruébalo\nLa aplicación está lista para usarse. Puedes acceder desde el botón de abajo o explorar el código fuente en el repositorio de GitHub.",
+    "images": [
+      "assets/img/projects/1795001185344_Capturadepantalla2026-11-18122602.png",
+      "assets/img/projects/1795000997519_Capturadepantalla2026-11-18122029.png",
+      "assets/img/projects/1795000999348_Capturadepantalla2026-11-18122111.png",
+      "assets/img/projects/1795001001173_Capturadepantalla2026-11-18122206.png"
+    ],
+    "imageFit": "cover",
+    "status": "active",
+    "level": 2,
+    "skills": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "JavaScript",
+      "CSS3",
+      "Git",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "id": "1795392669191",
+    "title": "Baliza Hunt",
+    "desc": "Baliza es una PWA multijugador en tiempo real de escondite urbano con GPS. Crea salas privadas, delimita zonas de juego y reducción progresiva sobre el mapa, personaliza tu perfil con cualquier emoji y color, y coordina partidas desde el móvil con audio retro sintetizado, historial de eventos en vivo y verificación de capturas.",
+    "link": "https://github.com/NizaTF/baliza",
+    "blog": "# Baliza (v1.0.0) — Escondite urbano multijugador con GPS en tiempo real\n\n**Baliza** transforma cualquier barrio, parque o campus en un tablero de juego en vivo desde el navegador del móvil. Pensada como **Progressive Web App (PWA)** sin fricción de registro ni descargas obligatorias de tienda, permite organizar partidas de escondite urbano entre amigos en cuestión de segundos.\n\n## ¿Cómo funciona una partida?\n\n1. **Perfil al instante**: cada jugador elige su nombre, cualquier emoji desde el teclado nativo de su dispositivo y un color personalizado para identificarse en sala y mapa.\n2. **Sala privada por código o enlace**: el anfitrión crea una sala, comparte el código de invitación o el enlace directo y gestiona la entrada, expulsiones, reparto de roles (aleatorio por ruleta o manual) y cuenta regresiva sincronizada con notificaciones visuales (*toasts*).\n3. **Editor de mapa y reglas**: sobre cartografía de OpenStreetMap con **Leaflet**, el anfitrión define el área de juego, las fases de cierre progresivo de la zona, tiempos de espera y búsqueda, balizas de extracción y verificación por cámara/GPS.\n4. **Partida en directo**:\n   - Seguimiento de ubicación con control de permisos GPS y cálculo de proximidad.\n   - Radar, baliza de extracción y verificación de capturas entre buscadores y fugitivos.\n   - **Historial de eventos** integrado para consultar en todo momento capturas, cierres de zona, retos fotográficos o eventos clave.\n   - Cinemáticas y transiciones de rol/eliminación acompañadas de **música chiptune y efectos sintetizados mediante Web Audio API**.\n\n## Personalización y experiencia de usuario\n\nDesde la pestaña de **Configuración** (disponible también durante la partida), cada usuario puede adaptar la aplicación a su dispositivo sin afectar al resto de jugadores:\n\n- **Temas completos**: *Claro*, *Crema* y *Oscuro*, aplicados de forma uniforme a tarjetas, botones, pestañas, modales y controles del mapa.\n- **Tipografías**: *Moderna*, *Redonda*, *Técnica* y *Clásica*.\n- **Control de audio y háptica**: interruptores independientes y volumen ajustable para música y efectos, vibración en alertas y modo de animaciones suaves.\n\n## Arquitectura técnica\n\n- **Frontend**: React 19, TypeScript y Tailwind CSS v4 sobre Vite, empaquetado como PWA instalable con soporte offline mediante `vite-plugin-pwa`.\n- **Estado multijugador en tiempo real**: sincronización de salas, jugadores, reglas, cuenta atrás y eventos de partida con **Supabase Realtime**, manteniendo respaldo local en el navegador cuando no hay servidor configurado.\n- **Mapas sin clave API**: renderizado interactivo con **Leaflet** y teselas abiertas de **OpenStreetMap**, evitando configuraciones complejas para los usuarios.\n- **Audio procedural**: motor propio sobre **Web Audio API** que genera melodías, cuentas atrás y clics retro en tiempo real sin depender de archivos MP3 externos.\n- **Despliegue continuo**: pipeline automatizado con **GitHub Actions** hacia **GitHub Pages** en cada actualización.",
+    "images": [
+      "assets/img/projects/1795394194050_Capturadepantalla2026-11-23010720.png",
+      "assets/img/projects/1795394195918_Capturadepantalla2026-11-23012527.png",
+      "assets/img/projects/1795394197955_Capturadepantalla2026-11-23012610.png",
+      "assets/img/projects/1795394199618_Capturadepantalla2026-11-23013426.png",
+      "assets/img/projects/1795394201382_Capturadepantalla2026-11-23013520.png",
+      "assets/img/projects/1795394203781_Capturadepantalla2026-11-23012603.png",
+      "assets/img/projects/1795394205206_Capturadepantalla2026-11-23012445.png",
+      "assets/img/projects/1795394207155_Capturadepantalla2026-11-23012341.png",
+      "assets/img/projects/1795394208941_Capturadepantalla2026-11-23012326.png"
+    ],
+    "imageFit": "cover",
+    "status": "active",
+    "level": 3,
+    "skills": [
+      "HTML",
+      "CSS",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Vite",
+      "PWA",
+      "Supabase Realtime",
+      "Leaflet",
+      "OpenStreetMap",
+      "Geolocalización GPS",
+      "Web Audio API",
+      "GitHub Actions",
+      "GitHub Pages"
     ]
   }
 ]
