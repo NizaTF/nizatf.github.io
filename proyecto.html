@@ -20,31 +20,43 @@
       }
     })();
   </script>
+  <script src="i18n.js"></script>
 
   <link rel="icon" type="image/png" href="assets/img/favicon_oscuro.png" id="dynamic-favicon">
 </head>
 
-<body>
+<body data-title-key="title.projects">
   <div id="scroll-progress"></div>
 
   <nav class="navbar">
     <div class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="sobre-mi.html">Sobre mí</a>
-      <a href="proyectos.html" class="active">Proyectos</a>
-      <a href="habilidades.html">Habilidades</a>
-      <a href="contacto.html">Contacto</a>
+      <a href="index.html" data-i18n="nav.home">Inicio</a>
+      <a href="sobre-mi.html" data-i18n="nav.about">Sobre mí</a>
+      <a href="proyectos.html" class="active" data-i18n="nav.projects">Proyectos</a>
+      <a href="habilidades.html" data-i18n="nav.skills">Habilidades</a>
+      <a href="contacto.html" data-i18n="nav.contact">Contacto</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="ui.themeToggle"></button>
   </nav>
 
   <main id="blog-container">
-    <p style="text-align: center; padding: clamp(48px, 12vw, 100px) 20px; color: var(--text-muted); font-family: var(--font-mono);">Cargando proyecto...</p>
+    <p style="text-align: center; padding: clamp(48px, 12vw, 100px) 20px; color: var(--text-muted); font-family: var(--font-mono);" data-i18n="detail.loading">Cargando proyecto...</p>
   </main>
+
+  <!-- LIGHTBOX DE GALERÍA -->
+  <div class="lightbox-overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar galería">×</button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Imagen anterior">❮</button>
+    <div class="lightbox-content" id="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Siguiente imagen">❯</button>
+  </div>
 
   <footer class="footer">
     <div class="footer-content">
-      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;">Hecho con HTML &amp; CSS</a></p>
+      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;" data-i18n="ui.footerCredit">Hecho con HTML &amp; CSS</a></p>
 
       <div class="sys-status">
         <span class="sys-item">
@@ -54,34 +66,62 @@
         <span class="sys-divider">|</span>
         <span class="sys-item">UPTIME: 99.9%</span>
         <span class="sys-divider">|</span>
-        <span class="sys-item" id="sys-last-deploy">LAST DEPLOY: Cargando...</span>
+        <span class="sys-item" id="sys-last-deploy" data-i18n="ui.lastDeployLoading">LAST DEPLOY: Cargando...</span>
       </div>
     </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Volver arriba">↑</button>
+  <button id="back-to-top" aria-label="Volver arriba" data-i18n-aria="ui.backToTop">↑</button>
 
   <script src="ui.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const container = document.getElementById('blog-container');
+      const t = (key, vars) => window.PortfolioI18n ? window.PortfolioI18n.t(key, vars) : key;
+      const getField = (p, field) => window.PortfolioI18n ? window.PortfolioI18n.getProjectField(p, field) : (p[field] || '');
       const escapeHtml = (str) => window.PortfolioCounters ? window.PortfolioCounters.escapeHtml(str) : String(str);
 
-      const statusMap = {
-        active: { class: 'is-active', text: 'activo' },
-        building: { class: 'is-building', text: 'en proceso' },
-        planned: { class: 'is-planned', text: 'planeado' },
-        inactive: { class: 'is-inactive', text: 'inactivo' }
+      const isSafeUrl = (raw) => {
+        const u = String(raw || '').trim();
+        if (!u) return false;
+        if (/^(javascript|data|vbscript):/i.test(u)) return false;
+        return /^https?:\/\//i.test(u) || u.startsWith('/') || u.startsWith('./') || !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u);
+      };
+
+      const isSafeAssetUrl = (raw) => {
+        const u = String(raw || '').trim();
+        if (!u) return false;
+        if (/^(javascript|vbscript):/i.test(u)) return false;
+        if (/^data:/i.test(u)) return /^data:image\/(png|jpe?g|webp|gif|svg\+xml);/i.test(u);
+        return /^https?:\/\//i.test(u) || u.startsWith('/') || u.startsWith('./') || !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u);
+      };
+
+      const getProjectButtons = (p) => {
+        let raw = [];
+        if (Array.isArray(p.buttons)) {
+          raw = p.buttons;
+        } else if (typeof p.link === 'string' && p.link.trim()) {
+          raw = [{ label: t('detail.visitDefault'), url: p.link.trim(), style: 'primary' }];
+        }
+        return raw
+          .filter(b => b && typeof b.url === 'string' && isSafeUrl(b.url))
+          .map((b, idx) => ({
+            label: (b.label && String(b.label).trim()) || t('detail.viewDefault'),
+            url: b.url.trim(),
+            style: b.style === 'secondary' ? 'secondary' : (b.style === 'primary' ? 'primary' : (idx === 0 ? 'primary' : 'secondary'))
+          }));
+      };
+
+      const statusMeta = {
+        active: { class: 'is-active', key: 'status.active' },
+        building: { class: 'is-building', key: 'status.building' },
+        planned: { class: 'is-planned', key: 'status.planned' },
+        inactive: { class: 'is-inactive', key: 'status.inactive' }
       };
 
       const urlParams = new URLSearchParams(window.location.search);
       const projectId = urlParams.get('id');
-
-      if (!projectId) {
-        container.innerHTML = `<div class="section"><h2 style="text-align:center;">Proyecto no encontrado</h2><p style="text-align:center; margin-top:20px;"><a href="proyectos.html" class="btn btn-primary">Volver a proyectos</a></p></div>`;
-        return;
-      }
 
       const safeGetLocal = (key) => {
         if (window.PortfolioCounters && window.PortfolioCounters.safeGetLocal) return window.PortfolioCounters.safeGetLocal(key);
@@ -92,6 +132,287 @@
         try { localStorage.setItem(key, val); } catch {}
       };
 
+      // Lightbox refs
+      const lightboxOverlay = document.getElementById('lightbox-overlay');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      let activeProject = null;
+      let loadState = 'loading'; // 'loading' | 'loaded' | 'notFound' | 'error'
+      let currentImg = 0;
+      let cachedLikeCount = null;
+      let lightboxImages = [];
+      let lightboxIndex = 0;
+
+      function updateLightboxView() {
+        if (!lightboxOverlay || lightboxImages.length === 0) return;
+        lightboxImg.src = lightboxImages[lightboxIndex];
+        lightboxImg.alt = getField(activeProject || {}, 'title') || '';
+        lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+        const multi = lightboxImages.length > 1;
+        lightboxPrev.style.display = multi ? 'flex' : 'none';
+        lightboxNext.style.display = multi ? 'flex' : 'none';
+        lightboxClose.setAttribute('aria-label', t('detail.closeLightbox'));
+        lightboxPrev.setAttribute('aria-label', t('detail.prevImg'));
+        lightboxNext.setAttribute('aria-label', t('detail.nextImg'));
+      }
+
+      function openLightbox(images, startIndex) {
+        if (!lightboxOverlay || !images || images.length === 0) return;
+        lightboxImages = images;
+        lightboxIndex = startIndex || 0;
+        updateLightboxView();
+        lightboxOverlay.classList.add('is-open');
+        lightboxOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightboxOverlay || !lightboxOverlay.classList.contains('is-open')) return;
+        lightboxOverlay.classList.remove('is-open');
+        lightboxOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (lightboxImages.length <= 1) return;
+          lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+          updateLightboxView();
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (lightboxImages.length <= 1) return;
+          lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          updateLightboxView();
+        });
+      }
+      if (lightboxOverlay) {
+        lightboxOverlay.addEventListener('click', (e) => {
+          if (e.target === lightboxOverlay) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (!lightboxOverlay || !lightboxOverlay.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && lightboxImages.length > 1) {
+          lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+          updateLightboxView();
+        }
+        if (e.key === 'ArrowRight' && lightboxImages.length > 1) {
+          lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          updateLightboxView();
+        }
+      });
+
+      function renderNotFound() {
+        container.innerHTML = `<div class="section"><h2 style="text-align:center;">${escapeHtml(t('detail.notFound'))}</h2><p style="text-align:center; margin-top:20px;"><a href="proyectos.html" class="btn btn-primary">${escapeHtml(t('detail.backToProjects'))}</a></p></div>`;
+      }
+
+      function renderError() {
+        container.innerHTML = `<p style="color: var(--accent); text-align:center; padding: clamp(48px, 12vw, 100px) 20px;">${escapeHtml(t('detail.error'))}</p>`;
+      }
+
+      function renderProject(p) {
+        const locTitle = getField(p, 'title');
+        const locDesc = getField(p, 'desc');
+        const locBlog = getField(p, 'blog');
+
+        document.title = `${locTitle} · Nico Talens`;
+
+        const projectImages = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+        const fitMode = p.imageFit === 'contain' ? 'contain' : 'cover';
+        if (currentImg >= projectImages.length) currentImg = 0;
+
+        let imagesHTML = '';
+        if (projectImages.length > 0) {
+          projectImages.forEach((imgUrl, i) => {
+            imagesHTML += `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(locTitle || '')}" style="object-fit: ${fitMode};" class="${i === currentImg ? 'active' : ''}" onerror="this.onerror=null;this.src='assets/img/placeholder.webp'">`;
+          });
+        }
+
+        let markdownHTML = '';
+        if (locBlog) {
+          markdownHTML = window.marked ? marked.parse(locBlog) : `<p>${escapeHtml(locBlog)}</p>`;
+        }
+
+        const st = statusMeta[p.status] || statusMeta.inactive;
+        const level = Number(p.level) || 1;
+        let dotsLvl = '';
+        for (let i = 1; i <= 5; i++) {
+          dotsLvl += `<span class="lvl-dot ${i <= level ? 'is-on' : ''}"></span>`;
+        }
+
+        const hasLiked = safeGetLocal(`liked_${p.id}`) === 'true';
+        const skillsHTML = Array.isArray(p.skills) && p.skills.length > 0
+          ? `<div class="blog-skills-row">${p.skills.map(s => `<a href="proyectos.html?skill=${encodeURIComponent(s)}" class="blog-skill-chip">${escapeHtml(s)}</a>`).join('')}</div>`
+          : '';
+
+        const projectButtons = getProjectButtons(p);
+        const externalBtnHTML = projectButtons.length > 0 ? `
+          <div class="blog-actions-row">
+            ${projectButtons.map(b => {
+              const btnClass = b.style === 'secondary' ? 'btn-secondary' : 'btn-primary';
+              const isExternal = /^https?:\/\//i.test(b.url);
+              return `<a href="${escapeHtml(b.url)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="btn ${btnClass}">${escapeHtml(b.label)}</a>`;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const logoHTML = (p.logo && isSafeAssetUrl(p.logo))
+          ? `<div class="blog-logo-wrap"><img src="${escapeHtml(p.logo)}" alt="${escapeHtml(locTitle || '')}" class="blog-logo" onerror="this.parentElement.style.display='none'"></div>`
+          : '';
+
+        const initialLikesStr = cachedLikeCount !== null ? String(cachedLikeCount) : '...';
+
+        container.innerHTML = `
+          <section class="section blog-header">
+            <a href="proyectos.html" class="back-link">${escapeHtml(t('detail.backLink'))}</a>
+            ${logoHTML}
+            <h1 class="page-title">${escapeHtml(locTitle)}</h1>
+            <p class="page-subtitle">${escapeHtml(locDesc)}</p>
+
+            <div class="blog-meta-bar">
+              <span class="badge ${st.class}"><span class="badge-dot"></span>${escapeHtml(t(st.key))}</span>
+              <div class="badge-level" title="${escapeHtml(t('projects.levelLabel'))}: ${level}/5"><span class="badge-label">${escapeHtml(t('projects.levelLabel'))}</span>${dotsLvl}</div>
+              <button type="button" class="blog-like-btn ${hasLiked ? 'is-liked' : ''}" id="detail-like-btn" aria-label="${escapeHtml(t('detail.likeAria'))}">
+                <span id="detail-like-icon">${hasLiked ? '❤️' : '🤍'}</span>
+                <span id="detail-like-count">${initialLikesStr}</span> ${escapeHtml(t('detail.likesWord'))}
+              </button>
+              <button type="button" class="blog-share-btn" id="detail-share-btn">
+                <span aria-hidden="true">🔗</span>
+                <span>${escapeHtml(t('detail.shareBtn'))}</span>
+              </button>
+            </div>
+            ${skillsHTML}
+          </section>
+
+          ${projectImages.length > 0 ? `
+            <section class="section" style="padding-top: 0;">
+              <div class="blog-hero-carousel" id="blog-carousel">
+                ${imagesHTML}
+                ${projectImages.length > 1 ? `
+                  <button type="button" class="blog-nav prev" aria-label="${escapeHtml(t('detail.prevImg'))}" onclick="changeImg(event, -1)">❮</button>
+                  <button type="button" class="blog-nav next" aria-label="${escapeHtml(t('detail.nextImg'))}" onclick="changeImg(event, 1)">❯</button>
+                ` : ''}
+                <span class="carousel-zoom-hint">🔍 ${escapeHtml(t('detail.zoomHint'))}</span>
+              </div>
+            </section>
+          ` : ''}
+
+          <section class="section blog-content-section">
+            <div class="blog-markdown">
+              ${markdownHTML || `<p><em>${escapeHtml(t('detail.noBlog'))}</em></p>`}
+            </div>
+            ${externalBtnHTML}
+          </section>
+        `;
+
+        // Like handler
+        const likeBtn = document.getElementById('detail-like-btn');
+        const likeCountEl = document.getElementById('detail-like-count');
+        const likeIconEl = document.getElementById('detail-like-icon');
+
+        if (likeBtn) {
+          let pending = false;
+          likeBtn.addEventListener('click', async () => {
+            if (pending) return;
+            pending = true;
+            likeBtn.disabled = true;
+            const currentlyLiked = safeGetLocal(`liked_${p.id}`) === 'true';
+            const nextLiked = !currentlyLiked;
+            try {
+              const updated = await window.PortfolioCounters.setProjectLike(p.id, nextLiked);
+              cachedLikeCount = updated;
+              if (likeCountEl) likeCountEl.textContent = String(updated);
+              if (likeIconEl) likeIconEl.textContent = nextLiked ? '❤️' : '🤍';
+              likeBtn.classList.toggle('is-liked', nextLiked);
+              safeSetLocal(`liked_${p.id}`, String(nextLiked));
+            } catch {
+            } finally {
+              likeBtn.disabled = false;
+              pending = false;
+            }
+          });
+        }
+
+        // Share handler QoL
+        const shareBtn = document.getElementById('detail-share-btn');
+        if (shareBtn) {
+          shareBtn.addEventListener('click', async () => {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: locTitle, text: locDesc, url: shareUrl });
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+            const copied = window.PortfolioUI ? await window.PortfolioUI.copyText(shareUrl) : false;
+            if (window.PortfolioUI) {
+              window.PortfolioUI.showToast(copied ? t('detail.shareCopied') : t('ui.copyError'));
+            }
+          });
+        }
+
+        // Carrusel + lightbox + swipe táctil
+        const carouselEl = document.getElementById('blog-carousel');
+        const imgs = document.querySelectorAll('#blog-carousel img');
+        window.changeImg = (eOrDir, maybeDir) => {
+          let dir = eOrDir;
+          if (typeof eOrDir === 'object' && eOrDir !== null) {
+            eOrDir.preventDefault();
+            eOrDir.stopPropagation();
+            dir = maybeDir;
+          }
+          if (imgs.length <= 1) return;
+          imgs[currentImg].classList.remove('active');
+          currentImg = (currentImg + dir + imgs.length) % imgs.length;
+          imgs[currentImg].classList.add('active');
+        };
+
+        if (carouselEl && projectImages.length > 0) {
+          let startX = 0;
+          let startY = 0;
+          let wasSwipe = false;
+
+          carouselEl.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            wasSwipe = false;
+          }, { passive: true });
+
+          carouselEl.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              wasSwipe = true;
+              if (imgs.length > 1) window.changeImg(dx < 0 ? 1 : -1);
+            }
+          }, { passive: true });
+
+          carouselEl.addEventListener('click', (e) => {
+            if (wasSwipe) { wasSwipe = false; return; }
+            if (e.target.closest('.blog-nav')) return;
+            openLightbox(projectImages, currentImg);
+          });
+        }
+      }
+
+      if (!projectId) {
+        loadState = 'notFound';
+        renderNotFound();
+        return;
+      }
+
       fetch(`projects.json?v=${Date.now()}`, { cache: 'no-store' })
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -99,150 +420,37 @@
         })
         .then(async projects => {
           const p = projects.find(proj => String(proj.id) === String(projectId));
-
           if (!p) {
-            container.innerHTML = `<div class="section"><h2 style="text-align:center;">Proyecto no encontrado</h2><p style="text-align:center; margin-top:20px;"><a href="proyectos.html" class="btn btn-primary">Volver a proyectos</a></p></div>`;
+            loadState = 'notFound';
+            renderNotFound();
             return;
           }
 
-          document.title = `${p.title} · Nico Talens`;
-
-          const projectImages = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
-          const fitMode = p.imageFit === 'contain' ? 'contain' : 'cover';
-          let imagesHTML = '';
-
-          if (projectImages.length > 0) {
-            projectImages.forEach((imgUrl, i) => {
-              imagesHTML += `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(p.title || '')}" style="object-fit: ${fitMode};" class="${i === 0 ? 'active' : ''}" onerror="this.onerror=null;this.src='assets/img/placeholder.webp'">`;
-            });
-          }
-
-          let markdownHTML = '';
-          if (p.blog) {
-            markdownHTML = window.marked ? marked.parse(p.blog) : `<p>${escapeHtml(p.blog)}</p>`;
-          }
-
-          const st = statusMap[p.status] || statusMap.inactive;
-          const level = Number(p.level) || 1;
-          let dotsLvl = '';
-          for (let i = 1; i <= 5; i++) {
-            dotsLvl += `<span class="lvl-dot ${i <= level ? 'is-on' : ''}"></span>`;
-          }
-
-          const hasLiked = safeGetLocal(`liked_${p.id}`) === 'true';
-          const skillsHTML = Array.isArray(p.skills) && p.skills.length > 0
-            ? `<div class="blog-skills-row">${p.skills.map(s => `<a href="proyectos.html?skill=${encodeURIComponent(s)}" class="blog-skill-chip">${escapeHtml(s)}</a>`).join('')}</div>`
-            : '';
-
-          const externalBtnHTML = p.link ? `
-            <div style="margin-top: 32px; text-align: center;">
-              <a href="${escapeHtml(p.link)}" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 15px; padding: 14px 28px;">
-                Visitar el proyecto en vivo ↗
-              </a>
-            </div>
-          ` : '';
-
-          container.innerHTML = `
-            <section class="section blog-header">
-              <a href="proyectos.html" class="back-link">← Volver a proyectos</a>
-              <h1 class="page-title">${escapeHtml(p.title)}</h1>
-              <p class="page-subtitle">${escapeHtml(p.desc)}</p>
-
-              <div class="blog-meta-bar">
-                <span class="badge ${st.class}"><span class="badge-dot"></span>${st.text}</span>
-                <div class="badge-level" title="Nivel: ${level}/5"><span class="badge-label">nivel</span>${dotsLvl}</div>
-                <button type="button" class="blog-like-btn ${hasLiked ? 'is-liked' : ''}" id="detail-like-btn">
-                  <span id="detail-like-icon">${hasLiked ? '❤️' : '🤍'}</span>
-                  <span id="detail-like-count">...</span> likes
-                </button>
-              </div>
-              ${skillsHTML}
-            </section>
-
-            ${projectImages.length > 0 ? `
-              <section class="section" style="padding-top: 0;">
-                <div class="blog-hero-carousel" id="blog-carousel">
-                  ${imagesHTML}
-                  ${projectImages.length > 1 ? `
-                    <button type="button" class="blog-nav prev" aria-label="Imagen anterior" onclick="changeImg(-1)">❮</button>
-                    <button type="button" class="blog-nav next" aria-label="Siguiente imagen" onclick="changeImg(1)">❯</button>
-                  ` : ''}
-                </div>
-              </section>
-            ` : ''}
-
-            <section class="section blog-content-section">
-              <div class="blog-markdown">
-                ${markdownHTML || '<p><em>No hay contenido detallado para este proyecto todavía.</em></p>'}
-              </div>
-              ${externalBtnHTML}
-            </section>
-          `;
-
-          // Cargar y sincronizar Likes del proyecto
-          const likeBtn = document.getElementById('detail-like-btn');
-          const likeCountEl = document.getElementById('detail-like-count');
-          const likeIconEl = document.getElementById('detail-like-icon');
+          activeProject = p;
+          loadState = 'loaded';
+          renderProject(p);
 
           try {
             const count = await window.PortfolioCounters.getProjectLikes(p.id);
-            if (likeCountEl) likeCountEl.textContent = String(count ?? 0);
+            cachedLikeCount = count ?? 0;
+            const likeCountEl = document.getElementById('detail-like-count');
+            if (likeCountEl) likeCountEl.textContent = String(cachedLikeCount);
           } catch {
+            cachedLikeCount = 0;
+            const likeCountEl = document.getElementById('detail-like-count');
             if (likeCountEl) likeCountEl.textContent = '0';
-          }
-
-          if (likeBtn) {
-            let pending = false;
-            likeBtn.addEventListener('click', async () => {
-              if (pending) return;
-              pending = true;
-              likeBtn.disabled = true;
-              const currentlyLiked = safeGetLocal(`liked_${p.id}`) === 'true';
-              const nextLiked = !currentlyLiked;
-              try {
-                const updated = await window.PortfolioCounters.setProjectLike(p.id, nextLiked);
-                if (likeCountEl) likeCountEl.textContent = String(updated);
-                if (likeIconEl) likeIconEl.textContent = nextLiked ? '❤️' : '🤍';
-                likeBtn.classList.toggle('is-liked', nextLiked);
-                safeSetLocal(`liked_${p.id}`, String(nextLiked));
-              } catch {
-                // Mantener estado previo
-              } finally {
-                likeBtn.disabled = false;
-                pending = false;
-              }
-            });
-          }
-
-          // Carrusel en vista detalle + swipe táctil en móvil
-          let currentImg = 0;
-          const carouselEl = document.getElementById('blog-carousel');
-          const imgs = document.querySelectorAll('#blog-carousel img');
-          window.changeImg = (dir) => {
-            if (imgs.length <= 1) return;
-            imgs[currentImg].classList.remove('active');
-            currentImg = (currentImg + dir + imgs.length) % imgs.length;
-            imgs[currentImg].classList.add('active');
-          };
-          if (carouselEl && imgs.length > 1) {
-            let startX = 0;
-            let startY = 0;
-            carouselEl.addEventListener('touchstart', (e) => {
-              startX = e.touches[0].clientX;
-              startY = e.touches[0].clientY;
-            }, { passive: true });
-            carouselEl.addEventListener('touchend', (e) => {
-              const dx = e.changedTouches[0].clientX - startX;
-              const dy = e.changedTouches[0].clientY - startY;
-              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-                window.changeImg(dx < 0 ? 1 : -1);
-              }
-            }, { passive: true });
           }
         })
         .catch(() => {
-          container.innerHTML = `<p style="color: var(--accent); text-align:center; padding: clamp(48px, 12vw, 100px) 20px;">Error al cargar el proyecto.</p>`;
+          loadState = 'error';
+          renderError();
         });
+
+      window.addEventListener('portfolio:langchange', () => {
+        if (loadState === 'loaded' && activeProject) renderProject(activeProject);
+        else if (loadState === 'notFound') renderNotFound();
+        else if (loadState === 'error') renderError();
+      });
     });
   </script>
 </body>

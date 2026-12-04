@@ -19,6 +19,7 @@
       }
     })();
   </script>
+  <script src="i18n.js"></script>
 
   <link rel="icon" type="image/png" href="assets/img/favicon_oscuro.png" id="dynamic-favicon">
 
@@ -31,25 +32,25 @@
   <meta property="og:image" content="assets/img/image.png">
 </head>
 
-<body>
+<body data-title-key="title.skills">
   <div id="scroll-progress"></div>
 
   <nav class="navbar">
     <div class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="sobre-mi.html">Sobre mí</a>
-      <a href="proyectos.html">Proyectos</a>
-      <a href="habilidades.html" class="active">Habilidades</a>
-      <a href="contacto.html">Contacto</a>
+      <a href="index.html" data-i18n="nav.home">Inicio</a>
+      <a href="sobre-mi.html" data-i18n="nav.about">Sobre mí</a>
+      <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
+      <a href="habilidades.html" class="active" data-i18n="nav.skills">Habilidades</a>
+      <a href="contacto.html" data-i18n="nav.contact">Contacto</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="ui.themeToggle"></button>
   </nav>
 
   <!-- CABECERA -->
   <section class="page-header">
-    <span class="eyebrow">01 // habilidades</span>
-    <h1 class="page-title">Mis <span class="accent">habilidades</span></h1>
-    <p class="page-subtitle">
+    <span class="eyebrow" data-i18n="skills.eyebrow">01 // habilidades</span>
+    <h1 class="page-title" data-i18n-html="skills.title">Mis <span class="accent">habilidades</span></h1>
+    <p class="page-subtitle" data-i18n="skills.subtitle">
       Idiomas certificados y áreas técnicas que he trabajado durante el ciclo.
     </p>
   </section>
@@ -57,9 +58,9 @@
   <!-- IDIOMAS -->
   <section class="section">
     <div class="section-head">
-      <span class="eyebrow">02 // idiomas</span>
-      <h2 class="section-title">Idiomas</h2>
-      <p class="section-desc">Niveles según el Marco Común Europeo de Referencia.</p>
+      <span class="eyebrow" data-i18n="skills.langsEyebrow">02 // idiomas</span>
+      <h2 class="section-title" data-i18n="skills.langsTitle">Idiomas</h2>
+      <p class="section-desc" data-i18n="skills.langsDesc">Niveles según el Marco Común Europeo de Referencia.</p>
     </div>
 
     <div class="lang-grid">
@@ -68,8 +69,8 @@
         <div class="lang-card-head">
           <span class="lang-code">ES</span>
           <div class="lang-card-info">
-            <h3>Español</h3>
-            <p>nativo</p>
+            <h3 data-i18n="skills.esName">Español</h3>
+            <p data-i18n="skills.esSub">nativo</p>
           </div>
         </div>
         <div class="cefr-row" aria-label="Nivel C2">
@@ -86,8 +87,8 @@
         <div class="lang-card-head">
           <span class="lang-code">VA</span>
           <div class="lang-card-info">
-            <h3>Valenciano</h3>
-            <p>nativo</p>
+            <h3 data-i18n="skills.vaName">Valenciano</h3>
+            <p data-i18n="skills.vaSub">nativo</p>
           </div>
         </div>
         <div class="cefr-row" aria-label="Nivel C2">
@@ -104,8 +105,8 @@
         <div class="lang-card-head">
           <span class="lang-code">EN</span>
           <div class="lang-card-info">
-            <h3>Inglés</h3>
-            <p>B2 · EOI</p>
+            <h3 data-i18n="skills.enName">Inglés</h3>
+            <p data-i18n="skills.enSub">B2 · EOI</p>
           </div>
         </div>
         <div class="cefr-row" aria-label="Nivel B2, cursando C1">
@@ -124,9 +125,9 @@
   <!-- CONOCIMIENTOS TÉCNICOS (TABS INTERACTIVAS) -->
   <section class="section">
     <div class="section-head">
-      <span class="eyebrow">03 // técnico</span>
-      <h2 class="section-title">Áreas de Conocimiento</h2>
-      <p class="section-desc">Selecciona una asignatura para ver las habilidades y los proyectos asociados.</p>
+      <span class="eyebrow" data-i18n="skills.techEyebrow">03 // técnico</span>
+      <h2 class="section-title" data-i18n="skills.techTitle">Áreas de Conocimiento</h2>
+      <p class="section-desc" data-i18n="skills.techDesc">Selecciona una asignatura para ver las habilidades y los proyectos asociados.</p>
     </div>
 
     <div class="tabs-layout">
@@ -134,22 +135,22 @@
       <!-- Menú de Asignaturas (Izquierda) -->
       <div class="tabs-nav">
         <button type="button" class="tab-btn active" data-target="tab-hardware">
-          <span class="tab-icon">🔧</span> Hardware y Ofimática
+          <span class="tab-icon">🔧</span> <span data-i18n="skills.tabHardware">Hardware y Ofimática</span>
         </button>
         <button type="button" class="tab-btn" data-target="tab-sistemas">
-          <span class="tab-icon">🖥️</span> Sistemas y Virtualización
+          <span class="tab-icon">🖥️</span> <span data-i18n="skills.tabSystems">Sistemas y Virtualización</span>
         </button>
         <button type="button" class="tab-btn" data-target="tab-redes">
-          <span class="tab-icon">🌐</span> Redes y Comunicaciones
+          <span class="tab-icon">🌐</span> <span data-i18n="skills.tabNetworks">Redes y Comunicaciones</span>
         </button>
         <button type="button" class="tab-btn" data-target="tab-seguridad">
-          <span class="tab-icon">🔒</span> Ciberseguridad
+          <span class="tab-icon">🔒</span> <span data-i18n="skills.tabSecurity">Ciberseguridad</span>
         </button>
         <button type="button" class="tab-btn" data-target="tab-web">
-          <span class="tab-icon">💻</span> Desarrollo Web
+          <span class="tab-icon">💻</span> <span data-i18n="skills.tabWeb">Desarrollo Web</span>
         </button>
         <button type="button" class="tab-btn" data-target="tab-proyecto">
-          <span class="tab-icon">📋</span> Transversales
+          <span class="tab-icon">📋</span> <span data-i18n="skills.tabCross">Transversales</span>
         </button>
       </div>
 
@@ -160,16 +161,16 @@
         <div class="tab-panel active" id="tab-hardware">
           <div class="panel-header">
             <span class="panel-icon">🔧</span>
-            <h3 class="panel-title">Hardware y Ofimática</h3>
+            <h3 class="panel-title" data-i18n="skills.tabHardware">Hardware y Ofimática</h3>
           </div>
-          <p class="panel-desc">Montaje de equipos, mantenimiento y suites de oficina.</p>
+          <p class="panel-desc" data-i18n="skills.panelHardwareDesc">Montaje de equipos, mantenimiento y suites de oficina.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('Hardware')">
-              <span>🔩 Hardware, Montaje y Diagnóstico</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Hardware')">
+              <span data-i18n="skills.pillHardware">🔩 Hardware, Montaje y Diagnóstico</span>
               <span class="skill-count" data-skill="Hardware"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Ofimática')">
-              <span>📄 Word / Excel / LibreOffice</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Ofimática')">
+              <span data-i18n="skills.pillOffice">📄 Word / Excel / LibreOffice</span>
               <span class="skill-count" data-skill="Ofimática"></span>
             </div>
           </div>
@@ -179,40 +180,40 @@
         <div class="tab-panel" id="tab-sistemas">
           <div class="panel-header">
             <span class="panel-icon">🖥️</span>
-            <h3 class="panel-title">Sistemas y Virtualización</h3>
+            <h3 class="panel-title" data-i18n="skills.tabSystems">Sistemas y Virtualización</h3>
           </div>
-          <p class="panel-desc">Administración de entornos operativos, servidores y máquinas virtuales.</p>
+          <p class="panel-desc" data-i18n="skills.panelSystemsDesc">Administración de entornos operativos, servidores y máquinas virtuales.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('Sistemas Operativos')">
-              <span>🖥️ Sistemas Operativos (Administración)</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Sistemas Operativos')">
+              <span data-i18n="skills.pillOS">🖥️ Sistemas Operativos (Administración)</span>
               <span class="skill-count" data-skill="Sistemas Operativos"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Windows')">
-              <span>🪟 Windows 10 / 11 / Server</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Windows')">
+              <span data-i18n="skills.pillWindows">🪟 Windows 10 / 11 / Server</span>
               <span class="skill-count" data-skill="Windows"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Ubuntu')">
-              <span>🐧 Ubuntu (Desktop / Server)</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Ubuntu')">
+              <span data-i18n="skills.pillUbuntu">🐧 Ubuntu (Desktop / Server)</span>
               <span class="skill-count" data-skill="Ubuntu"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Kali')">
-              <span>🐉 Kali Linux</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Kali')">
+              <span data-i18n="skills.pillKali">🐉 Kali Linux</span>
               <span class="skill-count" data-skill="Kali"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Active Directory')">
-              <span>🗂️ Active Directory (AD)</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Active Directory')">
+              <span data-i18n="skills.pillAD">🗂️ Active Directory (AD)</span>
               <span class="skill-count" data-skill="Active Directory"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Bash')">
-              <span>⌨️ Terminal / Scripting Bash</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Bash')">
+              <span data-i18n="skills.pillBash">⌨️ Terminal / Scripting Bash</span>
               <span class="skill-count" data-skill="Bash"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('SSH')">
-              <span>🔑 Conexiones SSH</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('SSH')">
+              <span data-i18n="skills.pillSSH">🔑 Conexiones SSH</span>
               <span class="skill-count" data-skill="SSH"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Virtualización')">
-              <span>💠 VirtualBox / VMware</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Virtualización')">
+              <span data-i18n="skills.pillVirt">💠 VirtualBox / VMware</span>
               <span class="skill-count" data-skill="Virtualización"></span>
             </div>
           </div>
@@ -222,28 +223,28 @@
         <div class="tab-panel" id="tab-redes">
           <div class="panel-header">
             <span class="panel-icon">🌐</span>
-            <h3 class="panel-title">Redes y Comunicaciones</h3>
+            <h3 class="panel-title" data-i18n="skills.tabNetworks">Redes y Comunicaciones</h3>
           </div>
-          <p class="panel-desc">Infraestructura de red, direccionamiento y simulación.</p>
+          <p class="panel-desc" data-i18n="skills.panelNetworksDesc">Infraestructura de red, direccionamiento y simulación.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('Redes')">
-              <span>🌐 TCP/IP, DHCP, DNS</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Redes')">
+              <span data-i18n="skills.pillNet">🌐 TCP/IP, DHCP, DNS</span>
               <span class="skill-count" data-skill="Redes"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Cableado')">
-              <span>🧵 Cableado Estructurado</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Cableado')">
+              <span data-i18n="skills.pillCable">🧵 Cableado Estructurado</span>
               <span class="skill-count" data-skill="Cableado"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Router')">
-              <span>🔌 Routers / Switches / APs</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Router')">
+              <span data-i18n="skills.pillRouter">🔌 Routers / Switches / APs</span>
               <span class="skill-count" data-skill="Router"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Packet Tracer')">
-              <span>🖱️ Cisco Packet Tracer</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Packet Tracer')">
+              <span data-i18n="skills.pillPT">🖱️ Cisco Packet Tracer</span>
               <span class="skill-count" data-skill="Packet Tracer"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('GNS3')">
-              <span>🧪 GNS3</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('GNS3')">
+              <span data-i18n="skills.pillGNS3">🧪 GNS3</span>
               <span class="skill-count" data-skill="GNS3"></span>
             </div>
           </div>
@@ -253,32 +254,32 @@
         <div class="tab-panel" id="tab-seguridad">
           <div class="panel-header">
             <span class="panel-icon">🔒</span>
-            <h3 class="panel-title">Ciberseguridad</h3>
+            <h3 class="panel-title" data-i18n="skills.tabSecurity">Ciberseguridad</h3>
           </div>
-          <p class="panel-desc">Protección de sistemas, auditoría y análisis de vulnerabilidades.</p>
+          <p class="panel-desc" data-i18n="skills.panelSecurityDesc">Protección de sistemas, auditoría y análisis de vulnerabilidades.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('Seguridad')">
-              <span>🔒 Seguridad Informática</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Seguridad')">
+              <span data-i18n="skills.pillSec">🔒 Seguridad Informática</span>
               <span class="skill-count" data-skill="Seguridad"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Firewalls')">
-              <span>🛡️ Firewalls / Antivirus</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Firewalls')">
+              <span data-i18n="skills.pillFW">🛡️ Firewalls / Antivirus</span>
               <span class="skill-count" data-skill="Firewalls"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Backups')">
-              <span>💾 Copias de Seguridad</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Backups')">
+              <span data-i18n="skills.pillBackups">💾 Copias de Seguridad</span>
               <span class="skill-count" data-skill="Backups"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Hacking')">
-              <span>💻 Hacking Ético / Pentesting</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Hacking')">
+              <span data-i18n="skills.pillHacking">💻 Hacking Ético / Pentesting</span>
               <span class="skill-count" data-skill="Hacking"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Wireshark')">
-              <span>🦈 Wireshark / Análisis de Tráfico</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Wireshark')">
+              <span data-i18n="skills.pillWireshark">🦈 Wireshark / Análisis de Tráfico</span>
               <span class="skill-count" data-skill="Wireshark"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('VPN')">
-              <span>🔐 VPN / Túneles Seguros</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('VPN')">
+              <span data-i18n="skills.pillVPN">🔐 VPN / Túneles Seguros</span>
               <span class="skill-count" data-skill="VPN"></span>
             </div>
           </div>
@@ -288,32 +289,32 @@
         <div class="tab-panel" id="tab-web">
           <div class="panel-header">
             <span class="panel-icon">💻</span>
-            <h3 class="panel-title">Desarrollo Web</h3>
+            <h3 class="panel-title" data-i18n="skills.tabWeb">Desarrollo Web</h3>
           </div>
-          <p class="panel-desc">Maquetación, interactividad y control de versiones.</p>
+          <p class="panel-desc" data-i18n="skills.panelWebDesc">Maquetación, interactividad y control de versiones.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('HTML5')">
-              <span>🌐 HTML5</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('HTML5')">
+              <span data-i18n="skills.pillHTML">🌐 HTML5</span>
               <span class="skill-count" data-skill="HTML5"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('CSS3')">
-              <span>🎨 CSS3</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('CSS3')">
+              <span data-i18n="skills.pillCSS">🎨 CSS3</span>
               <span class="skill-count" data-skill="CSS3"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('JavaScript')">
-              <span>⚡ JavaScript</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('JavaScript')">
+              <span data-i18n="skills.pillJS">⚡ JavaScript</span>
               <span class="skill-count" data-skill="JavaScript"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Git')">
-              <span>🌿 Control de Versiones (Git)</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Git')">
+              <span data-i18n="skills.pillGit">🌿 Control de Versiones (Git)</span>
               <span class="skill-count" data-skill="Git"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('GitHub API')">
-              <span>🔌 GitHub API</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('GitHub API')">
+              <span data-i18n="skills.pillGH">🔌 GitHub API</span>
               <span class="skill-count" data-skill="GitHub API"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Diseño UI/UX')">
-              <span>✨ Diseño UI/UX</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Diseño UI/UX')">
+              <span data-i18n="skills.pillUX">✨ Diseño UI/UX</span>
               <span class="skill-count" data-skill="Diseño UI/UX"></span>
             </div>
           </div>
@@ -323,28 +324,28 @@
         <div class="tab-panel" id="tab-proyecto">
           <div class="panel-header">
             <span class="panel-icon">📋</span>
-            <h3 class="panel-title">Transversales</h3>
+            <h3 class="panel-title" data-i18n="skills.tabCross">Transversales</h3>
           </div>
-          <p class="panel-desc">Habilidades de gestión, sostenibilidad y digitalización aplicadas al ciclo.</p>
+          <p class="panel-desc" data-i18n="skills.panelCrossDesc">Habilidades de gestión, sostenibilidad y digitalización aplicadas al ciclo.</p>
           <div class="panel-skills">
-            <div class="skill-pill" onclick="filterProjects('Gestión de Proyectos')">
-              <span>📊 Gestión de Proyectos</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Gestión de Proyectos')">
+              <span data-i18n="skills.pillPM">📊 Gestión de Proyectos</span>
               <span class="skill-count" data-skill="Gestión de Proyectos"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Documentación')">
-              <span>📝 Documentación Técnica</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Documentación')">
+              <span data-i18n="skills.pillDocs">📝 Documentación Técnica</span>
               <span class="skill-count" data-skill="Documentación"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Sostenibilidad')">
-              <span>♻️ Sostenibilidad</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Sostenibilidad')">
+              <span data-i18n="skills.pillSost">♻️ Sostenibilidad</span>
               <span class="skill-count" data-skill="Sostenibilidad"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Digitalización')">
-              <span>📱 Digitalización</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Digitalización')">
+              <span data-i18n="skills.pillDig">📱 Digitalización</span>
               <span class="skill-count" data-skill="Digitalización"></span>
             </div>
-            <div class="skill-pill" onclick="filterProjects('Inglés Técnico')">
-              <span>🇬🇧 Inglés Técnico</span>
+            <div class="skill-pill" role="button" tabindex="0" onclick="filterProjects('Inglés Técnico')">
+              <span data-i18n="skills.pillEng">🇬🇧 Inglés Técnico</span>
               <span class="skill-count" data-skill="Inglés Técnico"></span>
             </div>
           </div>
@@ -356,7 +357,7 @@
 
   <footer class="footer">
     <div class="footer-content">
-      <p>© 2026 · Nico Talens · Hecho con HTML &amp; CSS</p>
+      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;" data-i18n="ui.footerCredit">Hecho con HTML &amp; CSS</a></p>
 
       <div class="sys-status">
         <span class="sys-item">
@@ -366,18 +367,21 @@
         <span class="sys-divider">|</span>
         <span class="sys-item">UPTIME: 99.9%</span>
         <span class="sys-divider">|</span>
-        <span class="sys-item" id="sys-last-deploy">LAST DEPLOY: Cargando...</span>
+        <span class="sys-item" id="sys-last-deploy" data-i18n="ui.lastDeployLoading">LAST DEPLOY: Cargando...</span>
       </div>
     </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Volver arriba">↑</button>
+  <button id="back-to-top" aria-label="Volver arriba" data-i18n-aria="ui.backToTop">↑</button>
   <script src="ui.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const tabBtns = document.querySelectorAll('.tab-btn');
       const tabPanels = document.querySelectorAll('.tab-panel');
+      let cachedProjects = [];
+
+      const t = (key) => window.PortfolioI18n ? window.PortfolioI18n.t(key) : key;
 
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -389,28 +393,45 @@
         });
       });
 
+      document.querySelectorAll('.skill-pill').forEach(pill => {
+        pill.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pill.click();
+          }
+        });
+      });
+
       window.filterProjects = (skillName) => {
         window.location.href = `proyectos.html?skill=${encodeURIComponent(skillName)}`;
       };
 
+      function updateSkillCounts() {
+        const counters = document.querySelectorAll('.skill-count');
+        counters.forEach(counter => {
+          const skillName = (counter.dataset.skill || '').toLowerCase();
+          const count = cachedProjects.filter(p =>
+            Array.isArray(p.skills) && p.skills.some(s => s.toLowerCase() === skillName)
+          ).length;
+
+          if (count > 0) {
+            counter.style.display = '';
+            counter.textContent = `${count} ${t(count === 1 ? 'skills.projectSingular' : 'skills.projectPlural')}`;
+          } else {
+            counter.style.display = 'none';
+          }
+        });
+      }
+
       fetch(`projects.json?v=${Date.now()}`)
         .then(res => res.json())
         .then(projects => {
-          const counters = document.querySelectorAll('.skill-count');
-          counters.forEach(counter => {
-            const skillName = (counter.dataset.skill || '').toLowerCase();
-            const count = projects.filter(p =>
-              Array.isArray(p.skills) && p.skills.some(s => s.toLowerCase() === skillName)
-            ).length;
-
-            if (count > 0) {
-              counter.textContent = `${count} proyecto${count > 1 ? 's' : ''}`;
-            } else {
-              counter.style.display = 'none';
-            }
-          });
+          cachedProjects = Array.isArray(projects) ? projects : [];
+          updateSkillCounts();
         })
         .catch(() => {});
+
+      window.addEventListener('portfolio:langchange', updateSkillCounts);
     });
   </script>
 </body>

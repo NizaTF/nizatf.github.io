@@ -19,6 +19,7 @@
             }
         })();
     </script>
+    <script src="i18n.js"></script>
 
     <link rel="icon" type="image/png" href="assets/img/favicon_oscuro.png" id="dynamic-favicon">
 
@@ -33,25 +34,25 @@
     <meta property="og:image" content="assets/img/image.png">
 </head>
 
-<body>
+<body data-title-key="title.about">
     <div id="scroll-progress"></div>
 
     <nav class="navbar">
         <div class="nav-links">
-            <a href="index.html">Inicio</a>
-            <a href="sobre-mi.html" class="active">Sobre mí</a>
-            <a href="proyectos.html">Proyectos</a>
-            <a href="habilidades.html">Habilidades</a>
-            <a href="contacto.html">Contacto</a>
+            <a href="index.html" data-i18n="nav.home">Inicio</a>
+            <a href="sobre-mi.html" class="active" data-i18n="nav.about">Sobre mí</a>
+            <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
+            <a href="habilidades.html" data-i18n="nav.skills">Habilidades</a>
+            <a href="contacto.html" data-i18n="nav.contact">Contacto</a>
         </div>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="ui.themeToggle"></button>
     </nav>
 
     <!-- CABECERA -->
     <section class="page-header">
-        <span class="eyebrow">01 // sobre-mi</span>
-        <h1 class="page-title">Un poco sobre <span class="accent">mí</span></h1>
-        <p class="page-subtitle">
+        <span class="eyebrow" data-i18n="about.eyebrow">01 // sobre-mi</span>
+        <h1 class="page-title" data-i18n-html="about.title">Un poco sobre <span class="accent">mí</span></h1>
+        <p class="page-subtitle" data-i18n="about.subtitle">
             Quién soy, de dónde vengo y hacia dónde quiero ir.
         </p>
     </section>
@@ -62,7 +63,7 @@
 
             <!-- Foto + datos -->
             <aside class="about-side">
-                <div class="avatar avatar-flip" title="Pasa el ratón para ver mi logo">
+                <div class="avatar avatar-flip" title="Pasa el ratón o toca para ver mi logo" data-i18n-title="about.avatarTitle">
                     <div class="avatar-front">
                         <img src="assets/img/foto-perfil.png" alt="Nico Talens" class="avatar-img">
                     </div>
@@ -73,31 +74,31 @@
                 </div>
 
                 <ul class="fact-list">
-                    <li><span class="fact-key">ubicación:</span> Valencia, España</li>
-                    <li><span class="fact-key">formación:</span> Grado Medio en SMX</li>
-                    <li><span class="fact-key">enfoque:</span> Sistemas y redes</li>
-                    <li><span class="fact-key">estado:</span> estudiando</li>
+                    <li><span class="fact-key" data-i18n="about.factLocKey">ubicación:</span> <span data-i18n="about.factLocVal">Valencia, España</span></li>
+                    <li><span class="fact-key" data-i18n="about.factEduKey">formación:</span> <span data-i18n="about.factEduVal">Grado Medio en SMX</span></li>
+                    <li><span class="fact-key" data-i18n="about.factFocusKey">enfoque:</span> <span data-i18n="about.factFocusVal">Sistemas y redes</span></li>
+                    <li><span class="fact-key" data-i18n="about.factStateKey">estado:</span> <span data-i18n="about.factStateVal">estudiando</span></li>
                 </ul>
             </aside>
 
             <!-- Texto -->
             <div class="about-main">
-                <h2 class="about-heading">Hola, soy <span class="accent">Nico Talens</span></h2>
+                <h2 class="about-heading" data-i18n-html="about.heading">Hola, soy <span class="accent">Nico Talens</span></h2>
 
-                <p>
+                <p data-i18n-html="about.p1">
                     Soy estudiante del Grado Medio de <strong>Sistemas Microinformáticos y Redes (SMX)</strong>.
                     Me interesa todo lo relacionado con la informática: desde montar un equipo
                     pieza a pieza hasta configurar una red local o crear proyectos open source.
                 </p>
 
-                <p>
+                <p data-i18n="about.p2">
                     Durante el ciclo he aprendido a trabajar con hardware, instalar y administrar
                     sistemas operativos (Windows y Linux), montar redes locales y aplicar medidas
                     básicas de seguridad. También manejo herramientas de ofimática y tengo soltura
                     con el entorno web (HTML y CSS).
                 </p>
 
-                <p>
+                <p data-i18n="about.p3">
                     Me considero una persona curiosa, constante y con ganas de aprender.
                     Disfruto resolviendo problemas técnicos y entendiendo cómo funcionan las cosas
                     por dentro. Este portafolio es mi forma de ir dejando constancia de lo que voy
@@ -108,29 +109,29 @@
                 <div class="tags-marquee-container">
                     <div class="tags-marquee-row">
                         <div class="tags-marquee-track track-ltr">
-                            <span class="tag" data-icon="🔧">hardware</span>
-                            <span class="tag" data-icon="🪟">windows</span>
-                            <span class="tag" data-icon="🐧">linux</span>
-                            <span class="tag" data-icon="🌐">redes locales</span>
-                            <span class="tag" data-icon="🖥️">servidores</span>
-                            <span class="tag" data-icon="🗄️">active directory</span>
-                            <span class="tag" data-icon="💠">virtualización</span>
-                            <span class="tag" data-icon="🛡️">seguridad informática</span>
-                            <span class="tag" data-icon="📡">dhcp / dns</span>
-                            <span class="tag" data-icon="🔒">firewalls</span>
-                            <span class="tag" data-icon="📂">copias de seguridad</span>
+                            <span class="tag" data-icon="🔧" data-i18n="tag.hardware">hardware</span>
+                            <span class="tag" data-icon="🪟" data-i18n="tag.windows">windows</span>
+                            <span class="tag" data-icon="🐧" data-i18n="tag.linux">linux</span>
+                            <span class="tag" data-icon="🌐" data-i18n="tag.localNetworks">redes locales</span>
+                            <span class="tag" data-icon="🖥️" data-i18n="tag.servers">servidores</span>
+                            <span class="tag" data-icon="🗄️" data-i18n="tag.ad">active directory</span>
+                            <span class="tag" data-icon="💠" data-i18n="tag.virtualization">virtualización</span>
+                            <span class="tag" data-icon="🛡️" data-i18n="tag.security">seguridad informática</span>
+                            <span class="tag" data-icon="📡" data-i18n="tag.dhcpDns">dhcp / dns</span>
+                            <span class="tag" data-icon="🔒" data-i18n="tag.firewalls">firewalls</span>
+                            <span class="tag" data-icon="📂" data-i18n="tag.backups">copias de seguridad</span>
 
-                            <span class="tag" data-icon="🔧">hardware</span>
-                            <span class="tag" data-icon="🪟">windows</span>
-                            <span class="tag" data-icon="🐧">linux</span>
-                            <span class="tag" data-icon="🌐">redes locales</span>
-                            <span class="tag" data-icon="🖥️">servidores</span>
-                            <span class="tag" data-icon="🗄️">active directory</span>
-                            <span class="tag" data-icon="💠">virtualización</span>
-                            <span class="tag" data-icon="🛡️">seguridad informática</span>
-                            <span class="tag" data-icon="📡">dhcp / dns</span>
-                            <span class="tag" data-icon="🔒">firewalls</span>
-                            <span class="tag" data-icon="📂">copias de seguridad</span>
+                            <span class="tag" data-icon="🔧" data-i18n="tag.hardware">hardware</span>
+                            <span class="tag" data-icon="🪟" data-i18n="tag.windows">windows</span>
+                            <span class="tag" data-icon="🐧" data-i18n="tag.linux">linux</span>
+                            <span class="tag" data-icon="🌐" data-i18n="tag.localNetworks">redes locales</span>
+                            <span class="tag" data-icon="🖥️" data-i18n="tag.servers">servidores</span>
+                            <span class="tag" data-icon="🗄️" data-i18n="tag.ad">active directory</span>
+                            <span class="tag" data-icon="💠" data-i18n="tag.virtualization">virtualización</span>
+                            <span class="tag" data-icon="🛡️" data-i18n="tag.security">seguridad informática</span>
+                            <span class="tag" data-icon="📡" data-i18n="tag.dhcpDns">dhcp / dns</span>
+                            <span class="tag" data-icon="🔒" data-i18n="tag.firewalls">firewalls</span>
+                            <span class="tag" data-icon="📂" data-i18n="tag.backups">copias de seguridad</span>
                         </div>
                     </div>
 
@@ -142,11 +143,11 @@
                             <span class="tag" data-icon="🗄️">sql</span>
                             <span class="tag" data-icon="🌿">git</span>
                             <span class="tag" data-icon="⌨️">bash</span>
-                            <span class="tag" data-icon="📄">ofimática</span>
+                            <span class="tag" data-icon="📄" data-i18n="tag.office">ofimática</span>
                             <span class="tag" data-icon="🖱️">packet tracer</span>
-                            <span class="tag" data-icon="🔌">cableado estructurado</span>
-                            <span class="tag" data-icon="📋">gestión de incidencias</span>
-                            <span class="tag" data-icon="🇬🇧">inglés técnico</span>
+                            <span class="tag" data-icon="🔌" data-i18n="tag.cabling">cableado estructurado</span>
+                            <span class="tag" data-icon="📋" data-i18n="tag.incidents">gestión de incidencias</span>
+                            <span class="tag" data-icon="🇬🇧" data-i18n="tag.techEnglish">inglés técnico</span>
 
                             <span class="tag" data-icon="🌐">html</span>
                             <span class="tag" data-icon="🎨">css</span>
@@ -154,21 +155,21 @@
                             <span class="tag" data-icon="🗄️">sql</span>
                             <span class="tag" data-icon="🌿">git</span>
                             <span class="tag" data-icon="⌨️">bash</span>
-                            <span class="tag" data-icon="📄">ofimática</span>
+                            <span class="tag" data-icon="📄" data-i18n="tag.office">ofimática</span>
                             <span class="tag" data-icon="🖱️">packet tracer</span>
-                            <span class="tag" data-icon="🔌">cableado estructurado</span>
-                            <span class="tag" data-icon="📋">gestión de incidencias</span>
-                            <span class="tag" data-icon="🇬🇧">inglés técnico</span>
+                            <span class="tag" data-icon="🔌" data-i18n="tag.cabling">cableado estructurado</span>
+                            <span class="tag" data-icon="📋" data-i18n="tag.incidents">gestión de incidencias</span>
+                            <span class="tag" data-icon="🇬🇧" data-i18n="tag.techEnglish">inglés técnico</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="about-actions">
-                    <a href="proyectos.html" class="btn btn-primary">Ver mis proyectos</a>
-                    <a href="assets/docs/cv-nico-talens.pdf" class="btn btn-secondary" target="_blank" rel="noopener">
+                    <a href="proyectos.html" class="btn btn-primary" data-i18n="about.btnProjects">Ver mis proyectos</a>
+                    <a href="assets/docs/cv-nico-talens.pdf" class="btn btn-secondary" target="_blank" rel="noopener" data-i18n="about.btnCv">
                         Descargar CV
                     </a>
-                    <a href="contacto.html" class="btn btn-secondary">Contactarme</a>
+                    <a href="contacto.html" class="btn btn-secondary" data-i18n="about.btnContact">Contactarme</a>
                 </div>
             </div>
 
@@ -178,17 +179,17 @@
     <!-- TRAYECTORIA -->
     <section class="section">
         <div class="section-head">
-            <span class="eyebrow">02 // trayectoria</span>
-            <h2 class="section-title">Mi recorrido</h2>
+            <span class="eyebrow" data-i18n="about.journeyEyebrow">02 // trayectoria</span>
+            <h2 class="section-title" data-i18n="about.journeyTitle">Mi recorrido</h2>
         </div>
 
         <div class="timeline">
             <div class="timeline-item is-done">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <span class="timeline-date">2025 — 2026</span>
-                    <h3>Primer año de SMX</h3>
-                    <p>
+                    <span class="timeline-date" data-i18n="about.t1Date">2025 — 2026</span>
+                    <h3 data-i18n="about.t1Title">Primer año de SMX</h3>
+                    <p data-i18n="about.t1Desc">
                         Montaje y mantenimiento de equipos, sistemas operativos monopuesto,
                         redes locales y aplicaciones ofimáticas, todo con media de 8.
                     </p>
@@ -198,10 +199,10 @@
             <div class="timeline-item is-current">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <span class="timeline-badge">actual</span>
-                    <span class="timeline-date">2026 — 2027</span>
-                    <h3>Segundo año de SMX</h3>
-                    <p>
+                    <span class="timeline-badge" data-i18n="about.t2Badge">actual</span>
+                    <span class="timeline-date" data-i18n="about.t2Date">2026 — 2027</span>
+                    <h3 data-i18n="about.t2Title">Segundo año de SMX</h3>
+                    <p data-i18n="about.t2Desc">
                         Estoy en el último tramo del ciclo. Ya he cursado los módulos de hardware,
                         sistemas operativos, redes locales, seguridad y ofimática, y afronto la
                         recta final con las prácticas y el proyecto de síntesis.
@@ -212,9 +213,9 @@
             <div class="timeline-item is-future">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <span class="timeline-date">Próximamente</span>
-                    <h3>DAM y DAW</h3>
-                    <p>
+                    <span class="timeline-date" data-i18n="about.t3Date">Próximamente</span>
+                    <h3 data-i18n="about.t3Title">DAM y DAW</h3>
+                    <p data-i18n="about.t3Desc">
                         Tras finalizar el ciclo, mi objetivo es estudiar DAM y DAW conjuntamente, luego dar el salto al
                         mundo laboral en soporte técnico, administración de sistemas o redes, sin dejar de
                         aprender y de construir proyectos propios.
@@ -226,7 +227,7 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <p>© 2026 · Nico Talens · Hecho con HTML &amp; CSS</p>
+            <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;" data-i18n="ui.footerCredit">Hecho con HTML &amp; CSS</a></p>
 
             <div class="sys-status">
                 <span class="sys-item">
@@ -236,12 +237,12 @@
                 <span class="sys-divider">|</span>
                 <span class="sys-item">UPTIME: 99.9%</span>
                 <span class="sys-divider">|</span>
-                <span class="sys-item" id="sys-last-deploy">LAST DEPLOY: Cargando...</span>
+                <span class="sys-item" id="sys-last-deploy" data-i18n="ui.lastDeployLoading">LAST DEPLOY: Cargando...</span>
             </div>
         </div>
     </footer>
 
-    <button id="back-to-top" aria-label="Volver arriba">↑</button>
+    <button id="back-to-top" aria-label="Volver arriba" data-i18n-aria="ui.backToTop">↑</button>
 
     <script src="ui.js"></script>
     <script>

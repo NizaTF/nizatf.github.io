@@ -19,6 +19,7 @@
       }
     })();
   </script>
+  <script src="i18n.js"></script>
 
   <link rel="icon" type="image/png" href="assets/img/favicon_oscuro.png" id="dynamic-favicon">
 
@@ -31,35 +32,106 @@
   <meta property="og:image" content="assets/img/image.png">
 </head>
 
-<body>
+<body data-title-key="title.contact">
   <div id="scroll-progress"></div>
 
   <nav class="navbar">
     <div class="nav-links">
-      <a href="index.html">Inicio</a>
-      <a href="sobre-mi.html">Sobre mí</a>
-      <a href="proyectos.html">Proyectos</a>
-      <a href="habilidades.html">Habilidades</a>
-      <a href="contacto.html" class="active">Contacto</a>
+      <a href="index.html" data-i18n="nav.home">Inicio</a>
+      <a href="sobre-mi.html" data-i18n="nav.about">Sobre mí</a>
+      <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
+      <a href="habilidades.html" data-i18n="nav.skills">Habilidades</a>
+      <a href="contacto.html" class="active" data-i18n="nav.contact">Contacto</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="ui.themeToggle"></button>
   </nav>
 
   <!-- CABECERA -->
   <section class="page-header">
-    <span class="eyebrow">01 // contacto</span>
-    <h1 class="page-title">Hablemos<span class="accent">.</span></h1>
-    <p class="page-subtitle">
+    <span class="eyebrow" data-i18n="contact.eyebrow">01 // contacto</span>
+    <h1 class="page-title" data-i18n-html="contact.title">Hablemos<span class="accent">.</span></h1>
+    <p class="page-subtitle" data-i18n="contact.subtitle">
       ¿Prácticas, colaboración o simplemente saludar? Mi bandeja está abierta.
     </p>
   </section>
 
-  <!-- FORMULARIO -->
-  <section class="section" id="formulario">
+  <!-- CANALES -->
+  <section class="section">
     <div class="section-head">
-      <span class="eyebrow">02 // formulario</span>
-      <h2 class="section-title">Formulario de contacto</h2>
-      <p class="section-desc">Rellena los campos y te responderé lo antes posible.</p>
+      <span class="eyebrow" data-i18n="contact.channelsEyebrow">02 // canales</span>
+      <h2 class="section-title" data-i18n="contact.channelsTitle">Dónde encontrarme</h2>
+      <p class="section-desc" data-i18n="contact.channelsDesc">Elige el canal que prefieras. Respondo lo antes posible.</p>
+    </div>
+
+    <div class="contact-grid">
+      <a href="mailto:nicotalensfresquet@gmail.com" class="card contact-card">
+        <div class="card-icon">✉️</div>
+        <div class="contact-info">
+          <span class="contact-label" data-i18n="contact.labelEmail">email</span>
+          <span class="contact-value">nicotalensfresquet@gmail.com</span>
+        </div>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a href="https://github.com/NizaTF" target="_blank" rel="noopener" class="card contact-card">
+        <div class="card-icon">🌿</div>
+        <div class="contact-info">
+          <span class="contact-label">github</span>
+          <span class="contact-value">@NizaTF</span>
+        </div>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/nizatf/" target="_blank" rel="noopener" class="card contact-card">
+        <div class="card-icon">💼</div>
+        <div class="contact-info">
+          <span class="contact-label">linkedin</span>
+          <span class="contact-value">in/NizaTF</span>
+        </div>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <div class="card contact-card is-static">
+        <div class="card-icon">📍</div>
+        <div class="contact-info">
+          <span class="contact-label" data-i18n="contact.labelLocation">ubicación</span>
+          <span class="contact-value" data-i18n="contact.locationVal">Valencia, España</span>
+        </div>
+        <span class="contact-arrow is-off" aria-hidden="true">·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="contact-cta">
+      <span class="status">
+        <span class="status-dot"></span>
+        <span data-i18n="contact.ctaStatus">disponible para prácticas</span>
+      </span>
+
+      <h2 class="contact-big" data-i18n="contact.ctaBig">Escríbeme.</h2>
+
+      <a href="mailto:nicotalensfresquet@gmail.com" class="contact-email">
+        nicotalensfresquet@gmail.com
+      </a>
+
+      <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="contact.copyBtn">
+        📋 Copiar email
+      </button>
+
+      <p class="contact-hint" data-i18n="contact.ctaHint">
+        Si prefieres, también puedes rellenar el formulario de abajo.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="contact.formEyebrow">03 // formulario</span>
+      <h2 class="section-title" data-i18n="contact.formTitle">Formulario de contacto</h2>
+      <p class="section-desc" data-i18n="contact.formDesc">Rellena los campos y te responderé lo antes posible.</p>
     </div>
 
     <form class="contact-form" id="contact-form" action="https://formspree.io/f/xgaojlwg" method="POST">
@@ -68,80 +140,29 @@
 
       <div class="form-row">
         <div class="form-field">
-          <label for="nombre">nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          <label for="nombre" data-i18n="contact.fieldName">nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="contact.phName" required>
         </div>
 
         <div class="form-field">
-          <label for="email">email</label>
-          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+          <label for="email" data-i18n="contact.fieldEmail">email</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" data-i18n-placeholder="contact.phEmail" required>
         </div>
       </div>
 
       <div class="form-field">
-        <label for="mensaje">mensaje</label>
-        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Cuéntame qué necesitas..." required></textarea>
+        <label for="mensaje" data-i18n="contact.fieldMsg">mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Cuéntame qué necesitas..." data-i18n-placeholder="contact.phMsg" required></textarea>
       </div>
 
-      <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+      <button type="submit" class="btn btn-primary" data-i18n="contact.submit">Enviar mensaje</button>
       <div id="contact-error" class="form-error" role="alert" style="display: none;"></div>
     </form>
   </section>
 
-  <!-- CANALES -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">03 // canales</span>
-      <h2 class="section-title">Dónde encontrarme</h2>
-      <p class="section-desc">Elige el canal que prefieras. Respondo lo antes posible.</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <a href="https://github.com/NizaTF" target="_blank" rel="noopener"
-         class="card contact-card" aria-label="GitHub · @NizaTF">
-        <span class="contact-brand" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" role="img" focusable="false">
-            <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56
-                     0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7
-                     -1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96
-                     .1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1
-                     -.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0
-                     c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1
-                     0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18
-                     0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
-          </svg>
-        </span>
-        <span class="contact-meta">
-          <span class="contact-value">@NizaTF</span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-        </span>
-      </a>
-
-      <a href="https://www.linkedin.com/in/nizatf/" target="_blank" rel="noopener"
-         class="card contact-card" aria-label="LinkedIn · in/NizaTF">
-        <span class="contact-brand" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" role="img" focusable="false">
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9
-                     h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z
-                     M5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13z
-                     M7.12 20.45H3.56V9h3.56v11.45z
-                     M22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45
-                     c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
-          </svg>
-        </span>
-        <span class="contact-meta">
-          <span class="contact-value">in/NizaTF</span>
-          <span class="contact-arrow" aria-hidden="true">↗</span>
-        </span>
-      </a>
-
-    </div>
-  </section>
-
   <footer class="footer">
     <div class="footer-content">
-      <p>© 2026 · Nico Talens · Hecho con HTML &amp; CSS</p>
+      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;" data-i18n="ui.footerCredit">Hecho con HTML &amp; CSS</a></p>
 
       <div class="sys-status">
         <span class="sys-item">
@@ -151,17 +172,42 @@
         <span class="sys-divider">|</span>
         <span class="sys-item">UPTIME: 99.9%</span>
         <span class="sys-divider">|</span>
-        <span class="sys-item" id="sys-last-deploy">LAST DEPLOY: Cargando...</span>
+        <span class="sys-item" id="sys-last-deploy" data-i18n="ui.lastDeployLoading">LAST DEPLOY: Cargando...</span>
       </div>
     </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Volver arriba">↑</button>
+  <button id="back-to-top" aria-label="Volver arriba" data-i18n-aria="ui.backToTop">↑</button>
 
   <script src="ui.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const t = (key) => window.PortfolioI18n ? window.PortfolioI18n.t(key) : key;
+      const copyBtn = document.getElementById('copy-email-btn');
+      let copyTimer = null;
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const ok = window.PortfolioUI
+            ? await window.PortfolioUI.copyText('nicotalensfresquet@gmail.com')
+            : false;
+
+          if (ok) {
+            copyBtn.classList.add('is-copied');
+            copyBtn.textContent = t('contact.copiedBtn');
+            if (window.PortfolioUI) window.PortfolioUI.showToast(t('contact.emailCopiedToast'));
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyBtn.classList.remove('is-copied');
+              copyBtn.textContent = t('contact.copyBtn');
+            }, 2200);
+          } else if (window.PortfolioUI) {
+            window.PortfolioUI.showToast(t('ui.copyError'));
+          }
+        });
+      }
+
       const form = document.getElementById('contact-form');
       const submitButton = form.querySelector('button[type="submit"]');
       const errorBox = document.getElementById('contact-error');
@@ -170,7 +216,7 @@
         e.preventDefault();
         errorBox.style.display = 'none';
         submitButton.disabled = true;
-        submitButton.textContent = 'Enviando...';
+        submitButton.textContent = t('contact.sending');
 
         const formData = new FormData(form);
 
@@ -188,21 +234,21 @@
             success.setAttribute('role', 'status');
             success.innerHTML = `
               <span class="success-icon">✓</span>
-              <p>¡Mensaje enviado! Te responderé lo antes posible.</p>
+              <p data-i18n="contact.success">${t('contact.success')}</p>
             `;
             form.parentNode.insertBefore(success, form.nextSibling);
           } else {
             const errorData = await response.json().catch(() => ({}));
-            errorBox.textContent = 'Error al enviar: ' + (errorData.error || 'Inténtalo de nuevo.');
+            errorBox.textContent = t('contact.errPrefix') + (errorData.error || t('contact.errFallback'));
             errorBox.style.display = 'block';
             submitButton.disabled = false;
-            submitButton.textContent = 'Enviar mensaje';
+            submitButton.textContent = t('contact.submit');
           }
         } catch {
-          errorBox.textContent = 'Error de conexión. Revisa tu internet e inténtalo de nuevo.';
+          errorBox.textContent = t('contact.errNet');
           errorBox.style.display = 'block';
           submitButton.disabled = false;
-          submitButton.textContent = 'Enviar mensaje';
+          submitButton.textContent = t('contact.submit');
         }
       });
     });

@@ -9,6 +9,74 @@
       .replace(/'/g, '&#39;');
   }
 
+  function t(key, vars) {
+    if (window.PortfolioI18n && typeof window.PortfolioI18n.t === 'function') {
+      return window.PortfolioI18n.t(key, vars);
+    }
+    return key;
+  }
+
+  // --- UTILIDADES QoL: TOAST Y COPIADO AL PORTAPAPELES ---
+  function ensureToastContainer() {
+    let container = document.getElementById('portfolio-toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'portfolio-toast-container';
+      container.className = 'portfolio-toast-container';
+      container.setAttribute('aria-live', 'polite');
+      document.body.appendChild(container);
+    }
+    return container;
+  }
+
+  function showToast(message) {
+    if (!message) return;
+    const container = ensureToastContainer();
+    const toast = document.createElement('div');
+    toast.className = 'portfolio-toast';
+    toast.textContent = String(message);
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.add('is-visible');
+    });
+
+    setTimeout(() => {
+      toast.classList.remove('is-visible');
+      setTimeout(() => toast.remove(), 250);
+    }, 2600);
+  }
+
+  async function copyText(text) {
+    const str = String(text || '');
+    if (!str) return false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch {}
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = str;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  window.PortfolioUI = {
+    showToast,
+    copyText
+  };
+
   // --- TRAMPA 1: Simulación de Inyección SQL Exitosa ---
   (function detectSQLi() {
     const url = decodeURIComponent(window.location.href).toLowerCase();
@@ -99,9 +167,6 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
   })();
 
   // --- CLIENTE CENTRALIZADO DE VISITAS Y LIKES ---
-  // 1) Backend propio (/api/counters/*) cuando corre bajo Node/Express.
-  // 2) CounterAPI v2 si se configura window.COUNTERAPI_V2_WORKSPACE.
-  // 3) CountAPI público (countapi.mileshilliard.com) en GitHub Pages estático sin API key.
   const VISIT_SESSION_KEY = 'portfolio_visit_counted';
   const VISIT_CACHE_KEY = 'portfolio_visit_cached';
   const PUBLIC_COUNTER_BASE = 'https://countapi.mileshilliard.com/api/v1';
@@ -299,6 +364,122 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
     safeSetLocal: (key, val) => safeStorageSet('local', key, val),
   };
 
+  // --- SELECTOR DE IDIOMA COMPARTIDO ---
+  function mountLanguageSwitcher(navbar, themeToggle) {
+    if (!navbar || !window.PortfolioI18n) return null;
+
+    let controlsWrap = navbar.querySelector('.nav-controls');
+    if (!controlsWrap) {
+      controlsWrap = document.createElement('div');
+      controlsWrap.className = 'nav-controls';
+      if (themeToggle) {
+        themeToggle.parentNode.insertBefore(controlsWrap, themeToggle);
+        controlsWrap.appendChild(themeToggle);
+      } else {
+        navbar.appendChild(controlsWrap);
+      }
+    }
+
+    let switcher = controlsWrap.querySelector('#lang-switcher');
+    if (!switcher) {
+      switcher = document.createElement('div');
+      switcher.id = 'lang-switcher';
+      switcher.className = 'lang-switcher';
+      switcher.innerHTML = `
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span aria-hidden="true">🌐</span>
+          <span id="lang-btn-code">ES</span>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown" role="listbox">
+          <button type="button" class="lang-option" data-lang="es" role="option">
+            <span>🇪🇸 Español</span>
+            <span class="lang-check"></span>
+          </button>
+          <button type="button" class="lang-option" data-lang="en" role="option">
+            <span>🇬🇧 English</span>
+            <span class="lang-check"></span>
+          </button>
+          <button type="button" class="lang-option" data-lang="va" role="option">
+            <span>🏴 Valencià</span>
+            <span class="lang-check"></span>
+          </button>
+          <div class="lang-divider"></div>
+          <button type="button" class="lang-option" data-lang="auto" role="option">
+            <span id="lang-auto-label">Auto (navegador)</span>
+            <span class="lang-check"></span>
+          </button>
+        </div>
+      `;
+      if (themeToggle) {
+        controlsWrap.insertBefore(switcher, themeToggle);
+      } else {
+        controlsWrap.appendChild(switcher);
+      }
+    }
+
+    const langBtn = switcher.querySelector('#lang-btn');
+    const langCodeEl = switcher.querySelector('#lang-btn-code');
+    const dropdown = switcher.querySelector('#lang-dropdown');
+    const autoLabelEl = switcher.querySelector('#lang-auto-label');
+
+    function syncSwitcherUI() {
+      const lang = window.PortfolioI18n.getLanguage();
+      const source = window.PortfolioI18n.getLanguageSource();
+      if (langCodeEl) langCodeEl.textContent = lang.toUpperCase();
+      if (langBtn) langBtn.setAttribute('aria-label', `${t('ui.langLabel')}: ${lang.toUpperCase()}`);
+      if (autoLabelEl) autoLabelEl.textContent = t('ui.langAuto');
+
+      dropdown.querySelectorAll('.lang-option').forEach((opt) => {
+        const optLang = opt.getAttribute('data-lang');
+        const isActive = optLang === 'auto' ? source === 'browser' : (optLang === lang && source !== 'browser');
+        opt.classList.toggle('is-active', isActive);
+        opt.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        const check = opt.querySelector('.lang-check');
+        if (check) check.textContent = isActive ? '✓' : '';
+      });
+    }
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdown.classList.contains('is-open');
+      dropdown.classList.toggle('is-open', willOpen);
+      langBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    dropdown.querySelectorAll('.lang-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const target = opt.getAttribute('data-lang');
+        dropdown.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+        if (target === 'auto') {
+          window.PortfolioI18n.resetToBrowserLanguage();
+          showToast(t('ui.langAutoToast'));
+        } else {
+          window.PortfolioI18n.setLanguage(target);
+          showToast(t('ui.langToast'));
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        dropdown.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+        dropdown.classList.remove('is-open');
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    syncSwitcherUI();
+    return syncSwitcherUI;
+  }
+
   // --- LIMPIEZA BFCACHE (Botón Atrás del navegador) ---
   window.addEventListener('pageshow', () => {
     document.querySelectorAll('.page-transition-overlay').forEach((el) => el.remove());
@@ -307,9 +488,13 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
   // --- INICIALIZACIÓN PRINCIPAL (ÚNICO DOMContentLoaded) ---
   document.addEventListener('DOMContentLoaded', () => {
     const html = document.documentElement;
+    const navbar = document.querySelector('.navbar');
     const themeToggle = document.getElementById('theme-toggle');
     const dynamicFavicon = document.getElementById('dynamic-favicon');
     const logoDinamico = document.getElementById('logo-dinamico');
+
+    const isRootPath = window.location.pathname.includes('404');
+    const assetPrefix = isRootPath ? '/' : '';
 
     // --- 1. DETECTAR Y APLICAR TEMA ---
     const savedTheme = safeStorageGet('local', 'theme');
@@ -318,24 +503,27 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
 
     function updateAssets(theme) {
       if (dynamicFavicon) {
-        const newIcon = theme === 'dark' ? 'assets/img/favicon_oscuro.png' : 'assets/img/favicon_claro.png';
+        const newIcon = `${assetPrefix}assets/img/${theme === 'dark' ? 'favicon_oscuro.png' : 'favicon_claro.png'}`;
         if (!dynamicFavicon.href.includes(newIcon)) {
           dynamicFavicon.href = `${newIcon}?v=${Date.now()}`;
         }
       }
       if (logoDinamico) {
-        logoDinamico.src = theme === 'dark' ? 'assets/img/logo_oscuro.png' : 'assets/img/logo_claro.png';
+        logoDinamico.src = `${assetPrefix}assets/img/${theme === 'dark' ? 'logo_oscuro.png' : 'logo_claro.png'}`;
       }
     }
 
     function updateIcon(theme) {
       if (themeToggle) {
-        const iconSrc = theme === 'dark' ? 'assets/img/boton_oscuro.png' : 'assets/img/boton_claro.png';
+        const iconSrc = `${assetPrefix}assets/img/${theme === 'dark' ? 'boton_oscuro.png' : 'boton_claro.png'}`;
         let iconImg = document.getElementById('theme-icon-img');
+        const label = t('ui.themeToggle');
+        themeToggle.setAttribute('aria-label', label);
         if (!iconImg) {
-          themeToggle.innerHTML = `<img id="theme-icon-img" src="${iconSrc}" alt="Cambiar tema" class="theme-icon-img">`;
+          themeToggle.innerHTML = `<img id="theme-icon-img" src="${iconSrc}" alt="${escapeHtml(label)}" class="theme-icon-img">`;
         } else {
           iconImg.src = iconSrc;
+          iconImg.alt = label;
         }
       }
       updateAssets(theme);
@@ -353,7 +541,13 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
       });
     }
 
-    // --- 2. BARRA DE PROGRESO Y BOTÓN VOLVER ARRIBA ---
+    // --- 2. IDIOMA + SELECTOR EN NAVBAR ---
+    if (window.PortfolioI18n) {
+      window.PortfolioI18n.applyTranslations(document);
+    }
+    const syncLangUI = mountLanguageSwitcher(navbar, themeToggle);
+
+    // --- 3. BARRA DE PROGRESO Y BOTÓN VOLVER ARRIBA ---
     const progressBar = document.getElementById('scroll-progress');
     const backToTopBtn = document.getElementById('back-to-top');
 
@@ -378,7 +572,7 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
       });
     }
 
-    // --- 3. CENTRAR ENLACE ACTIVO EN MÓVIL + TRANSICIÓN SUAVE ENTRE PÁGINAS ---
+    // --- 4. CENTRAR ENLACE ACTIVO EN MÓVIL + TRANSICIÓN SUAVE ENTRE PÁGINAS ---
     const activeNavLink = document.querySelector('.nav-links a.active');
     if (activeNavLink && window.innerWidth <= 850) {
       activeNavLink.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
@@ -423,7 +617,7 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
       });
     });
 
-    // --- 4. FECHA DE DESPLIEGUE (Footer) ---
+    // --- 5. FECHA DE DESPLIEGUE (Footer) ---
     const sysLastDeploy = document.getElementById('sys-last-deploy');
     if (sysLastDeploy) {
       const now = new Date();
@@ -435,12 +629,12 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
       sysLastDeploy.textContent = `LAST DEPLOY: ${year}-${month}-${day} ${hours}:${minutes}`;
     }
 
-    // --- 5. WIDGET FLOTANTE DE VISITAS ---
+    // --- 6. WIDGET FLOTANTE DE VISITAS ---
     if (!window.location.pathname.includes('admin.html')) {
       const visitWidget = document.createElement('div');
       visitWidget.id = 'floating-visits';
       visitWidget.setAttribute('aria-live', 'polite');
-      visitWidget.innerHTML = `<span aria-hidden="true">👁️</span> <span id="visit-counter">...</span> visitas`;
+      visitWidget.innerHTML = `<span aria-hidden="true">👁️</span> <span id="visit-counter">...</span> <span id="visit-word">${escapeHtml(t('ui.visitsWord'))}</span>`;
       document.body.appendChild(visitWidget);
 
       ensureVisitCounted().then((count) => {
@@ -450,5 +644,15 @@ nico:x:1000:1000:Nico Talens,,,:/home/nico:/bin/bash
         }
       });
     }
+
+    // --- 7. SINCRONIZACIÓN AL CAMBIAR IDIOMA ---
+    window.addEventListener('portfolio:langchange', () => {
+      if (syncLangUI) syncLangUI();
+      const currentTheme = html.getAttribute('data-theme') || 'dark';
+      updateIcon(currentTheme);
+      const visitWordEl = document.getElementById('visit-word');
+      if (visitWordEl) visitWordEl.textContent = t('ui.visitsWord');
+      if (backToTopBtn) backToTopBtn.setAttribute('aria-label', t('ui.backToTop'));
+    });
   });
 })();

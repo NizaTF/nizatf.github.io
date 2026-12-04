@@ -23,6 +23,20 @@
   <meta property="og:url" content="https://nizatf.github.io/">
   <meta property="og:image" content="https://nizatf.github.io/assets/img/image.png">
 
+  <script>
+    (function() {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('theme'); } catch {}
+      const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <script src="i18n.js"></script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,34 +53,21 @@
   }
   </script>
 
-  <script>
-    (function() {
-      let savedTheme = null;
-      try { savedTheme = localStorage.getItem('theme'); } catch {}
-      const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
-  </script>
-
   <link rel="icon" type="image/png" href="assets/img/favicon_oscuro.png" id="dynamic-favicon">
 </head>
 
-<body>
+<body data-title-key="title.index">
   <div id="scroll-progress"></div>
 
   <nav class="navbar">
     <div class="nav-links">
-      <a href="index.html" class="active">Inicio</a>
-      <a href="sobre-mi.html">Sobre mí</a>
-      <a href="proyectos.html">Proyectos</a>
-      <a href="habilidades.html">Habilidades</a>
-      <a href="contacto.html">Contacto</a>
+      <a href="index.html" class="active" data-i18n="nav.home">Inicio</a>
+      <a href="sobre-mi.html" data-i18n="nav.about">Sobre mí</a>
+      <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
+      <a href="habilidades.html" data-i18n="nav.skills">Habilidades</a>
+      <a href="contacto.html" data-i18n="nav.contact">Contacto</a>
     </div>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema" data-i18n-aria="ui.themeToggle"></button>
   </nav>
 
   <!-- HERO CENTRADO -->
@@ -74,21 +75,21 @@
     <div class="hero-center-inner">
       <span class="status">
         <span class="status-dot"></span>
-        Disponible para prácticas
+        <span data-i18n="index.status">Disponible para prácticas</span>
       </span>
 
-      <h1 class="hero-headline">
+      <h1 class="hero-headline" data-i18n-html="index.headline">
         Hola, soy <span class="accent">Nico Talens</span><br>
         Estudiante de SMX
       </h1>
 
-      <p class="hero-subtitle">
+      <p class="hero-subtitle" data-i18n="index.subtitle">
         Formándome en Sistemas Microinformáticos y Redes. Me interesa el hardware,
         las redes y la seguridad, y complemento mi formación con desarrollo web.
       </p>
       <div class="hero-actions">
-        <a href="proyectos.html" class="btn btn-primary">Ver proyectos</a>
-        <a href="contacto.html" class="btn btn-secondary">Contactarme</a>
+        <a href="proyectos.html" class="btn btn-primary" data-i18n="index.ctaProjects">Ver proyectos</a>
+        <a href="contacto.html" class="btn btn-secondary" data-i18n="index.ctaContact">Contactarme</a>
       </div>
     </div>
   </section>
@@ -99,30 +100,30 @@
       <div class="currently-head">
         <span class="status">
           <span class="status-dot"></span>
-          ahora mismo
+          <span data-i18n="index.now">ahora mismo</span>
         </span>
       </div>
 
       <ul class="currently-list">
         <li>
           <span class="cur-icon">🎓</span>
-          <span class="cur-key">estudiando</span>
-          <span class="cur-val">Grado Medio en SMX</span>
+          <span class="cur-key" data-i18n="index.cur1Key">estudiando</span>
+          <span class="cur-val" data-i18n="index.cur1Val">Grado Medio en SMX</span>
         </li>
         <li>
           <span class="cur-icon">🔍</span>
-          <span class="cur-key">buscando</span>
-          <span class="cur-val">prácticas en el extranjero</span>
+          <span class="cur-key" data-i18n="index.cur2Key">buscando</span>
+          <span class="cur-val" data-i18n="index.cur2Val">prácticas en el extranjero</span>
         </li>
         <li>
           <span class="cur-icon">🛠️</span>
-          <span class="cur-key">construyendo</span>
-          <span class="cur-val">proyectos personales</span>
+          <span class="cur-key" data-i18n="index.cur3Key">construyendo</span>
+          <span class="cur-val" data-i18n="index.cur3Val">proyectos personales</span>
         </li>
         <li>
           <span class="cur-icon">📚</span>
-          <span class="cur-key">aprendiendo</span>
-          <span class="cur-val">HTML · CSS</span>
+          <span class="cur-key" data-i18n="index.cur4Key">aprendiendo</span>
+          <span class="cur-val" data-i18n="index.cur4Val">HTML · CSS</span>
         </li>
       </ul>
     </div>
@@ -134,12 +135,12 @@
       <div class="stat-card">
         <span class="stat-icon">👁️</span>
         <span class="stat-number" id="total-visits-index">...</span>
-        <span class="stat-label">Visitas Totales</span>
+        <span class="stat-label" data-i18n="index.statVisits">Visitas Totales</span>
       </div>
       <div class="stat-card">
         <span class="stat-icon">❤️</span>
         <span class="stat-number" id="total-likes-index">...</span>
-        <span class="stat-label">Likes Totales</span>
+        <span class="stat-label" data-i18n="index.statLikes">Likes Totales</span>
       </div>
     </div>
   </section>
@@ -147,37 +148,37 @@
   <!-- EXPLORA -->
   <section class="section">
     <div class="section-head">
-      <span class="eyebrow">01 // explora</span>
-      <h2 class="section-title">¿Qué encontrarás aquí?</h2>
+      <span class="eyebrow" data-i18n="index.exploreEyebrow">01 // explora</span>
+      <h2 class="section-title" data-i18n="index.exploreTitle">¿Qué encontrarás aquí?</h2>
     </div>
 
     <div class="cards-grid">
       <a href="sobre-mi.html" class="card">
         <span class="card-number">01</span>
         <div class="card-icon">👤</div>
-        <h3>Sobre mí</h3>
-        <p>Mi historia, formación y enfoque como técnico en sistemas.</p>
+        <h3 data-i18n="index.card1Title">Sobre mí</h3>
+        <p data-i18n="index.card1Desc">Mi historia, formación y enfoque como técnico en sistemas.</p>
       </a>
 
       <a href="proyectos.html" class="card">
         <span class="card-number">02</span>
         <div class="card-icon">💼</div>
-        <h3>Proyectos</h3>
-        <p>Una selección de trabajos reales y personales.</p>
+        <h3 data-i18n="index.card2Title">Proyectos</h3>
+        <p data-i18n="index.card2Desc">Una selección de trabajos reales y personales.</p>
       </a>
 
       <a href="habilidades.html" class="card">
         <span class="card-number">03</span>
         <div class="card-icon">⚙️</div>
-        <h3>Habilidades</h3>
-        <p>Tecnologías, herramientas y nivel de dominio.</p>
+        <h3 data-i18n="index.card3Title">Habilidades</h3>
+        <p data-i18n="index.card3Desc">Tecnologías, herramientas y nivel de dominio.</p>
       </a>
 
       <a href="contacto.html" class="card">
         <span class="card-number">04</span>
         <div class="card-icon">✉️</div>
-        <h3>Contacto</h3>
-        <p>Hablemos: propuestas, colaboraciones o dudas.</p>
+        <h3 data-i18n="index.card4Title">Contacto</h3>
+        <p data-i18n="index.card4Desc">Hablemos: propuestas, colaboraciones o dudas.</p>
       </a>
     </div>
   </section>
@@ -185,9 +186,9 @@
   <!-- STACK (MARQUESINA DE 2 LÍNEAS) -->
   <section class="section">
     <div class="section-head">
-      <span class="eyebrow">02 // stack</span>
-      <h2 class="section-title">Tecnologías y áreas</h2>
-      <p class="section-desc">
+      <span class="eyebrow" data-i18n="index.stackEyebrow">02 // stack</span>
+      <h2 class="section-title" data-i18n="index.stackTitle">Tecnologías y áreas</h2>
+      <p class="section-desc" data-i18n="index.stackDesc">
         Lo que he aprendido durante el ciclo y lo que sigo explorando por mi cuenta.
       </p>
     </div>
@@ -196,44 +197,44 @@
       <!-- Línea 1 -->
       <div class="tags-marquee-row">
         <div class="tags-marquee-track track-ltr">
-          <span class="tag" data-icon="🔧">hardware</span>
-          <span class="tag" data-icon="💾">software</span>
-          <span class="tag" data-icon="🪟">windows</span>
-          <span class="tag" data-icon="🐧">linux</span>
-          <span class="tag" data-icon="🌐">redes</span>
-          <span class="tag" data-icon="🔒">ciberseguridad</span>
-          <span class="tag" data-icon="📄">ofimática</span>
-          <span class="tag" data-icon="🖥️">servidores</span>
+          <span class="tag" data-icon="🔧" data-i18n="tag.hardware">hardware</span>
+          <span class="tag" data-icon="💾" data-i18n="tag.software">software</span>
+          <span class="tag" data-icon="🪟" data-i18n="tag.windows">windows</span>
+          <span class="tag" data-icon="🐧" data-i18n="tag.linux">linux</span>
+          <span class="tag" data-icon="🌐" data-i18n="tag.networks">redes</span>
+          <span class="tag" data-icon="🔒" data-i18n="tag.cybersecurity">ciberseguridad</span>
+          <span class="tag" data-icon="📄" data-i18n="tag.office">ofimática</span>
+          <span class="tag" data-icon="🖥️" data-i18n="tag.servers">servidores</span>
 
-          <span class="tag" data-icon="🔧">hardware</span>
-          <span class="tag" data-icon="💾">software</span>
-          <span class="tag" data-icon="🪟">windows</span>
-          <span class="tag" data-icon="🐧">linux</span>
-          <span class="tag" data-icon="🌐">redes</span>
-          <span class="tag" data-icon="🔒">ciberseguridad</span>
-          <span class="tag" data-icon="📄">ofimática</span>
-          <span class="tag" data-icon="🖥️">servidores</span>
+          <span class="tag" data-icon="🔧" data-i18n="tag.hardware">hardware</span>
+          <span class="tag" data-icon="💾" data-i18n="tag.software">software</span>
+          <span class="tag" data-icon="🪟" data-i18n="tag.windows">windows</span>
+          <span class="tag" data-icon="🐧" data-i18n="tag.linux">linux</span>
+          <span class="tag" data-icon="🌐" data-i18n="tag.networks">redes</span>
+          <span class="tag" data-icon="🔒" data-i18n="tag.cybersecurity">ciberseguridad</span>
+          <span class="tag" data-icon="📄" data-i18n="tag.office">ofimática</span>
+          <span class="tag" data-icon="🖥️" data-i18n="tag.servers">servidores</span>
         </div>
       </div>
 
       <!-- Línea 2 -->
       <div class="tags-marquee-row">
         <div class="tags-marquee-track track-rtl">
-          <span class="tag" data-icon="🌍">aplicaciones web</span>
-          <span class="tag" data-icon="⌨️">programación</span>
-          <span class="tag" data-icon="💠">virtualización</span>
-          <span class="tag" data-icon="🗂️">active directory</span>
-          <span class="tag" data-icon="🇬🇧">inglés técnico</span>
-          <span class="tag" data-icon="🛠️">gestión de incidencias</span>
-          <span class="tag" data-icon="♻️">sostenibilidad</span>
+          <span class="tag" data-icon="🌍" data-i18n="tag.webapps">aplicaciones web</span>
+          <span class="tag" data-icon="⌨️" data-i18n="tag.programming">programación</span>
+          <span class="tag" data-icon="💠" data-i18n="tag.virtualization">virtualización</span>
+          <span class="tag" data-icon="🗂️" data-i18n="tag.ad">active directory</span>
+          <span class="tag" data-icon="🇬🇧" data-i18n="tag.techEnglish">inglés técnico</span>
+          <span class="tag" data-icon="🛠️" data-i18n="tag.incidents">gestión de incidencias</span>
+          <span class="tag" data-icon="♻️" data-i18n="tag.sustainability">sostenibilidad</span>
 
-          <span class="tag" data-icon="🌍">aplicaciones web</span>
-          <span class="tag" data-icon="⌨️">programación</span>
-          <span class="tag" data-icon="💠">virtualización</span>
-          <span class="tag" data-icon="🗂️">active directory</span>
-          <span class="tag" data-icon="🇬🇧">inglés técnico</span>
-          <span class="tag" data-icon="🛠️">gestión de incidencias</span>
-          <span class="tag" data-icon="♻️">sostenibilidad</span>
+          <span class="tag" data-icon="🌍" data-i18n="tag.webapps">aplicaciones web</span>
+          <span class="tag" data-icon="⌨️" data-i18n="tag.programming">programación</span>
+          <span class="tag" data-icon="💠" data-i18n="tag.virtualization">virtualización</span>
+          <span class="tag" data-icon="🗂️" data-i18n="tag.ad">active directory</span>
+          <span class="tag" data-icon="🇬🇧" data-i18n="tag.techEnglish">inglés técnico</span>
+          <span class="tag" data-icon="🛠️" data-i18n="tag.incidents">gestión de incidencias</span>
+          <span class="tag" data-icon="♻️" data-i18n="tag.sustainability">sostenibilidad</span>
         </div>
       </div>
     </div>
@@ -241,7 +242,7 @@
 
   <footer class="footer">
     <div class="footer-content">
-      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;">Hecho con HTML &amp; CSS</a></p>
+      <p>© 2026 · Nico Talens · <a href="admin.html" style="color: inherit; text-decoration: none; cursor: default;" data-i18n="ui.footerCredit">Hecho con HTML &amp; CSS</a></p>
 
       <div class="sys-status">
         <span class="sys-item">
@@ -251,12 +252,12 @@
         <span class="sys-divider">|</span>
         <span class="sys-item">UPTIME: 99.9%</span>
         <span class="sys-divider">|</span>
-        <span class="sys-item" id="sys-last-deploy">LAST DEPLOY: Cargando...</span>
+        <span class="sys-item" id="sys-last-deploy" data-i18n="ui.lastDeployLoading">LAST DEPLOY: Cargando...</span>
       </div>
     </div>
   </footer>
 
-  <button id="back-to-top" aria-label="Volver arriba">↑</button>
+  <button id="back-to-top" aria-label="Volver arriba" data-i18n-aria="ui.backToTop">↑</button>
 
   <script src="ui.js"></script>
 
